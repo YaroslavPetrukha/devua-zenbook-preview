@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080707'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='none' stroke='%23E06824' stroke-width='2.5'/%3E%3C/svg%3E">
+  <title>dev.ua × ASUS Zenbook S 16 × AMD Ryzen AI — 3 концепції на погодження</title>
+  <style>
+    @font-face {
+      font-family: 'Geist';
+      src: url('./v1/fonts/Geist-Variable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Geist Mono';
+      src: url('./v1/fonts/GeistMono-Variable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      --bg: #080707;
+      --bar: #11100E;
+      --text: #F2EEE7;
+      --muted: #8F8980;
+      --accent: #E06824;
+      --line: rgba(242, 238, 231, 0.11);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: lining-nums tabular-nums;
+      overflow: hidden;
+    }
+    .shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px;
+      height: 54px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .brand strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .tab:hover { color: var(--text); }
+    .tab[aria-selected="true"] {
+      color: var(--text);
+      background: rgba(224, 104, 36, 0.12);
+      border-color: rgba(224, 104, 36, 0.55);
+    }
+    .tab .num {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .vp-btn, .open-link {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      padding: 7px 11px;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .vp-btn:hover, .open-link:hover { color: var(--text); border-color: rgba(242, 238, 231, 0.35); }
+    .vp-btn[aria-pressed="true"] {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    .meta-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 20px;
+      background: #0C0B0A;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .meta-strip span strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      background: #050505;
+      overflow: hidden;
+      padding: 0;
+      transition: padding 0.25s ease;
+    }
+    .stage.is-mobile {
+      padding: 18px 0;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #080707;
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .stage.is-mobile iframe {
+      width: 390px;
+      max-width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+    }
+    .tab .label-short { display: none; }
+    @media (max-width: 860px) {
+      .brand, .vp-btn, .meta-strip { display: none; }
+      .topbar { padding: 6px 8px; gap: 6px; height: auto; min-height: 48px; }
+      .tabs { flex: 1; min-width: 0; gap: 4px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tab { padding: 8px 6px; font-size: 11px; gap: 4px; white-space: nowrap; justify-content: center; overflow: hidden; text-overflow: ellipsis; }
+      .tab .label-long { display: none; }
+      .tab .label-short { display: inline; }
+    }
+    @media (max-width: 520px) {
+      .open-link__txt { display: none; }
+      .open-link { padding: 8px 9px; flex-shrink: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong>Спецпроєкт</strong>
+        <span>3&nbsp;варіанти на погодження</span>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Варіанти дизайну">
+        <button class="tab" type="button" role="tab" aria-selected="true" data-v="a">
+          <span class="num">A</span><span class="label-long">Тиха сцена</span><span class="label-short">Сцена</span>
+        </button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-v="b">
+          <span class="num">B</span><span class="label-long">Швейцарська сітка</span><span class="label-short">Сітка</span>
+        </button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-v="c">
+          <span class="num">C</span><span class="label-long">Кіногалерея</span><span class="label-short">Галерея</span>
+        </button>
+      </nav>
+      <div class="controls">
+        <button class="vp-btn" type="button" data-vp="desktop" aria-pressed="true">Desktop</button>
+        <button class="vp-btn" type="button" data-vp="mobile" aria-pressed="false">390 px</button>
+        <a class="open-link" id="open-direct" href="./v1/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити окремо"><span class="open-link__txt">Відкрити окремо </span>↗</a>
+      </div>
+    </header>
+    <div class="meta-strip">
+      <span id="variant-desc"><strong>Варіант A · Тиха сцена:</strong> гумовий широкоекранний холст (94vw), інерційний скрол, магнітний курсор, 3D-розгортання обкладинки, стек-картки інтерв’ю, одометри й 3D-нахил ноутбука.</span>
+      <span>Усі 3&nbsp;герої активні · ⌘K навігація · чиста статика до 2,8&nbsp;МБ</span>
+    </div>
+    <main class="stage" id="stage">
+      <iframe id="frame" src="./v1/" title="Прев’ю варіанта спецпроєкту"></iframe>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var variants = {
+        a: {
+          url: './v1/',
+          desc: '<strong>Варіант A · Тиха сцена:</strong> гумовий широкоекранний холст (94vw), інерційний скрол, магнітний курсор, 3D-розгортання обкладинки, стек-картки інтерв’ю, одометри й 3D-нахил ноутбука.'
+        },
+        b: {
+          url: './v3/',
+          desc: '<strong>Варіант B · Швейцарська сітка:</strong> гумова архітектурна сітка (94vw), 0px-курсор, живий scroll-морф теми (темний ⇄ теплий беж), запінений горизонтальний скрол «Заліза», плаваючі прев’ю героїв.'
+        },
+        c: {
+          url: './v4/',
+          desc: '<strong>Варіант C · Кіногалерея:</strong> широкоформатна кіносцена (94vw), фізика нахилу від швидкості скролу (velocity skew), оптичний курсор, рідка wipe-маска портретів, двонаправлений кінетичний рядок.'
+        }
+      };
+      var frame = document.getElementById('frame');
+      var desc = document.getElementById('variant-desc');
+      var openLink = document.getElementById('open-direct');
+      var stage = document.getElementById('stage');
+      var tabs = document.querySelectorAll('.tab');
+      var vps = document.querySelectorAll('.vp-btn');
+
+      function pick(key) {
+        var v = variants[key] || variants.a;
+        frame.src = v.url;
+        openLink.href = v.url;
+        desc.innerHTML = v.desc;
+        tabs.forEach(function (t) {
+          t.setAttribute('aria-selected', t.getAttribute('data-v') === key ? 'true' : 'false');
+        });
+        if (history.replaceState) history.replaceState(null, '', '#' + key);
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { pick(t.getAttribute('data-v')); });
+      });
+      vps.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var mob = b.getAttribute('data-vp') === 'mobile';
+          stage.classList.toggle('is-mobile', mob);
+          vps.forEach(function (x) {
+            x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+          });
+        });
+      });
+
+      var hash = (location.hash || '').replace('#', '').toLowerCase();
+      if (variants[hash]) pick(hash);
+    })();
+  </script>
+</body>
+</html>

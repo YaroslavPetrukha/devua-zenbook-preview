@@ -1,0 +1,57 @@
+/* Fluid Type, Space & Intrinsic Layout System
+   Utopia mathematical rem+vi scales (360px -> 1600px) + Every Layout primitives.
+   WCAG 1.4.4 zoom-safe: every clamp() combines rem intercept with vi slope. */
+
+:root {
+  /* Fluid Type Scale (360px / 22.5rem -> 1600px / 100rem) */
+  --u-step--2: clamp(0.75rem, 0.7319rem + 0.0806vi, 0.8125rem);     /* 12px -> 13px */
+  --u-step--1: clamp(0.875rem, 0.8569rem + 0.0806vi, 0.9375rem);    /* 14px -> 15px */
+  --u-step-0:  clamp(1rem, 0.9637rem + 0.1613vi, 1.125rem);         /* 16px -> 18px */
+  --u-step-0s: clamp(1rem, 0.9819rem + 0.0806vi, 1.0625rem);        /* 16px -> 17px */
+  --u-step-1:  clamp(1.1875rem, 1.0968rem + 0.4032vi, 1.5rem);      /* 19px -> 24px */
+  --u-step-2:  clamp(1.375rem, 1.2661rem + 0.4839vi, 1.75rem);      /* 22px -> 28px */
+  --u-step-3:  clamp(1.625rem, 1.371rem + 1.129vi, 2.5rem);         /* 26px -> 40px */
+  --u-step-4:  clamp(1.75rem, 1.4234rem + 1.4516vi, 2.875rem);      /* 28px -> 46px */
+  --u-step-5:  clamp(2.375rem, 1.9758rem + 1.7742vi, 3.75rem);      /* 38px -> 60px */
+
+  /* Fluid Space Scale (Utopia T-shirt sizes) */
+  --u-space-3xs: clamp(0.25rem, 0.2137rem + 0.1613vi, 0.375rem);    /* 4px -> 6px */
+  --u-space-2xs: clamp(0.5rem, 0.4274rem + 0.3226vi, 0.75rem);      /* 8px -> 12px */
+  --u-space-xs:  clamp(0.75rem, 0.6774rem + 0.3226vi, 1rem);        /* 12px -> 16px */
+  --u-space-s:   clamp(1rem, 0.8548rem + 0.6452vi, 1.5rem);         /* 16px -> 24px */
+  --u-space-m:   clamp(1.5rem, 1.2823rem + 0.9677vi, 2.25rem);      /* 24px -> 36px */
+  --u-space-l:   clamp(2rem, 1.7097rem + 1.2903vi, 3rem);           /* 32px -> 48px */
+  --u-space-xl:  clamp(3rem, 2.5645rem + 1.9355vi, 4.5rem);         /* 48px -> 72px */
+  --u-space-2xl: clamp(4rem, 3.2742rem + 3.2258vi, 6.5rem);         /* 64px -> 104px */
+  --u-space-3xl: clamp(5rem, 4.129rem + 3.871vi, 8rem);             /* 80px -> 128px */
+
+  /* Utopia One-Up Fluid Pairs */
+  --u-space-s-m:    clamp(1rem, 0.6371rem + 1.6129vi, 2.25rem);     /* 16px -> 36px */
+  --u-space-m-l:    clamp(1.5rem, 1.0645rem + 1.9355vi, 3rem);      /* 24px -> 48px */
+  --u-space-l-xl:   clamp(2rem, 1.2742rem + 3.2258vi, 4.5rem);      /* 32px -> 72px */
+  --u-space-xl-2xl: clamp(3rem, 1.9839rem + 4.5161vi, 6.5rem);      /* 48px -> 104px */
+
+  /* Fluid Grid & Reading Measure (Every Layout) */
+  --u-grid-max-width: 102.5rem; /* 1640px default, overridable per variant */
+  --u-grid-gutter: var(--u-space-s-m);
+  --u-grid-margin: clamp(1.125rem, 0.4536rem + 2.9839vi, 3.25rem);  /* 18px -> 52px */
+  --u-wrap: min(calc(100vi - 2 * var(--u-grid-margin)), var(--u-grid-max-width));
+  --u-measure: 66ch;
+}
+
+/* Intrinsic Layout Primitives (Every Layout) */
+.u-container {
+  width: 100%;
+  max-inline-size: var(--u-wrap);
+  margin-inline: auto;
+}
+
+.u-measure {
+  max-inline-size: var(--u-measure);
+}
+
+.u-grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--u-col-min, 16rem)), 1fr));
+  gap: var(--u-grid-gutter);
+}

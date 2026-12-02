@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Професійна деформація чи нова точка відліку: як IT-фахівці будували б своє середовище з нуля сьогодні?</title>
+<meta name="description" content="Три герої, один ноутбук і уявний експеримент— усе звичне цифрове життя стерто, і треба збирати роботу заново.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#11100E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Професійна деформація чи нова точка відліку">
+<meta property="og:description" content="Три герої, один ноутбук і уявний експеримент— усе звичне цифрове життя стерто, і треба збирати роботу заново.">
+<meta property="og:image" content="images/cover-1600.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2311100E'/%3E%3Crect x='6' y='6' width='20' height='4' fill='%23E06424'/%3E%3Crect x='6' y='14' width='14' height='4' fill='%23F0ECE4'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23948E85'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" imagesrcset="images/cover-900.jpg 900w, images/cover-1600.jpg 1600w" imagesizes="(min-width: 1240px) 1032px, (min-width: 960px) 66vw, 92vw" fetchpriority="high">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="css/fluid.css">
+<link rel="stylesheet" href="css/style.css">
+<script>if (!/(^|\.)dev\.ua$/.test(location.hostname)) { window['ga-disable-G-NK1LGHZB8B'] = true; }</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NK1LGHZB8B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NK1LGHZB8B');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до матеріалу</a>
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+
+<header class="header">
+  <div class="wrap g12 header__in">
+    <a class="header__brand" href="https://dev.ua/" target="_blank" rel="noopener noreferrer" data-ga-event="click_devua_logo">
+      <img src="images/logo-devua.png" alt="dev.ua" width="62" height="24" decoding="async">
+    </a>
+    <div class="header__nav">
+      <button class="header__index-btn" type="button" data-palette-open aria-haspopup="dialog" aria-controls="palette">
+        <span class="header__index-label">Зміст</span>
+        <kbd class="kbd mono" aria-hidden="true">⌘K</kbd>
+      </button>
+    </div>
+    <div class="lockup header__partners" role="img" aria-label="AMD та MTI">
+      <img src="images/logo-amd.png" alt="" aria-hidden="true" width="67" height="16" decoding="async">
+      <span class="lockup__rule" aria-hidden="true"></span>
+      <img src="images/logo-mti.png" alt="" aria-hidden="true" width="42" height="16" decoding="async">
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Екран 1: Архітектурна обкладинка (3 + 9) -->
+  <section class="cover wrap" id="cover" aria-labelledby="cover-title">
+    <div class="g12 cover__head">
+      <h1 id="cover-title" class="col-5-12 cover__title">
+        <span class="line-mask"><span class="line-mask__in cover__h1-primary" data-kinetic-words>Професійна деформація чи нова точка відліку:</span></span>
+        <span class="line-mask"><span class="line-mask__in cover__h1-secondary" data-kinetic-words>як IT-фахівці будували б своє середовище з&nbsp;нуля сьогодні?</span></span>
+      </h1>
+    </div>
+
+    <div class="g12 cover__mid">
+      <nav class="col-1-4 roster" aria-label="Герої спецпроєкту">
+        <ol class="roster__list">
+          <li>
+            <a href="#panel-vadym" class="roster__item is-active" data-hero-jump="vadym" aria-current="true">
+              <span class="mono roster__num">01</span>
+              <span class="roster__meta">
+                <span class="roster__name">Вадим Лазарук</span>
+                <span class="roster__role">фотограф</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#panel-oksana" class="roster__item" data-hero-jump="oksana">
+              <span class="mono roster__num">02</span>
+              <span class="roster__meta">
+                <span class="roster__name">Оксана Борисюк</span>
+                <span class="roster__role">MODUS X</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#panel-serhiy" class="roster__item" data-hero-jump="serhiy">
+              <span class="mono roster__num">03</span>
+              <span class="roster__meta">
+                <span class="roster__name">Сергій Колесниченко</span>
+                <span class="roster__role">COO uCloud</span>
+              </span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+
+      <figure class="col-5-12 cover__media">
+        <div class="cover__frame">
+          <img
+            src="images/cover-1600.jpg"
+            srcset="images/cover-900.jpg 900w, images/cover-1600.jpg 1600w"
+            sizes="(min-width: 1240px) 1032px, (min-width: 960px) 66vw, 92vw"
+            width="1600"
+            height="1067"
+            alt="ASUS&nbsp;Zenbook&nbsp;S&nbsp;16 стоїть відкритим на круглому чорному столику у затемненій студії, на екрані напис AMD&nbsp;Ryzen&nbsp;AI"
+            fetchpriority="high"
+          >
+        </div>
+      </figure>
+    </div>
+
+    <div class="g12 cover__foot">
+      <p class="col-5-12 cover__lede reveal">Три герої, один ноутбук і&nbsp;уявний експеримент— усе звичне цифрове життя стерто, і&nbsp;треба збирати роботу заново. Відповідають фотограф Вадим Лазарук, керівниця напряму впровадження ШІ в&nbsp;MODUS X Оксана Борисюк та COO uCloud Сергій Колесниченко. Тестувати середовище вони пробували на ASUS&nbsp;Zenbook&nbsp;S&nbsp;16&nbsp;— тонкому 16-дюймовому ноутбукові, у&nbsp;серці якого стоїть процесор AMD&nbsp;Ryzen™&nbsp;AI&nbsp;9&nbsp;465 із нейропроцесором для локальних ШІ-завдань.</p>
+    </div>
+  </section>
+
+  <!-- Екран 2: Рамка історії («Експеримент») -->
+  <section class="sec frame wrap" id="frame" aria-labelledby="frame-label">
+    <div class="rule-draw" aria-hidden="true"></div>
+    <div class="g12 frame__grid">
+      <p id="frame-label" class="col-1-3 mono sec-label">Експеримент</p>
+      <div class="col-4-11 frame__content">
+        <p class="frame__lead reveal" data-kinetic-words>Уявімо, що завтра кожен із героїв втрачає звичні робочі інструменти, програмне забезпечення, налаштовані процеси та частину цифрової інфраструктури.</p>
+        <div class="frame__paras reveal">
+          <p>Що він відновлюватиме насамперед? Які навички допоможуть залишатися затребуваним? Які технології стали настільки важливими, що без них уже неможливо уявити професійну діяльність?</p>
+          <p>Три питання ми поставили кожному герою. А&nbsp;паралельно попросили попрацювати на ноутбуці ASUS&nbsp;Zenbook&nbsp;S&nbsp;16 з&nbsp;процесором AMD&nbsp;Ryzen™&nbsp;AI&nbsp;9&nbsp;465, щоб відповіді про майбутнє професій мали конкретний фізичний носій.</p>
+        </div>
+      </div>
+    </div>
+    <div class="g12 frame__media">
+      <div class="col-4-12 frame__strip" role="group" aria-label="Кадри зйомки">
+        <figure class="photo-box curtain-reveal">
+          <img
+            src="images/detail-profile-1200.jpg"
+            sizes="(min-width: 1240px) 280px, (min-width: 960px) 24vw, 92vw"
+            width="1200"
+            height="800"
+            alt="Ультратонкий боковий профіль відкритого ноутбука на чорному столику біля теплого торшера"
+            loading="lazy"
+            decoding="async"
+          >
+        </figure>
+        <figure class="photo-box curtain-reveal curtain-reveal--delay">
+          <img
+            src="images/detail-silhouette-1200.jpg"
+            sizes="(min-width: 1240px) 280px, (min-width: 960px) 24vw, 92vw"
+            width="1200"
+            height="800"
+            alt="Силует напіввідкритої кришки тонкого ноутбука на чорному столику"
+            loading="lazy"
+            decoding="async"
+          >
+        </figure>
+        <figure class="photo-box curtain-reveal curtain-reveal--delay">
+          <img
+            src="images/detail-lid-1200.jpg"
+            sizes="(min-width: 1240px) 280px, (min-width: 960px) 24vw, 92vw"
+            width="1200"
+            height="800"
+            alt="Кришка ноутбука крупним планом"
+            loading="lazy"
+            decoding="async"
+          >
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Екрани 3–5: Герої — швейцарське архітектурне досьє (всі 3 живі в DOM) -->
+  <section class="sec heroes wrap" id="heroes" aria-label="Герої експерименту">
+    <div class="rule-draw" aria-hidden="true"></div>
+
+    <div class="g12 heroes__bar">
+      <p class="col-1-3 mono sec-label">Герої · 01–03</p>
+      <div class="col-4-12 hero-tabs" role="tablist" aria-label="Вибір героя">
+        <span class="hero-tabs__bar" aria-hidden="true"></span>
+        <a href="#panel-vadym" class="hero-tab is-active" id="tab-vadym" role="tab" aria-selected="true" aria-controls="panel-vadym" data-hero-tab="vadym">
+          <span class="mono hero-tab__num">01</span>
+          <span class="hero-tab__name">Вадим Лазарук</span>
+          <span class="hero-tab__short" aria-hidden="true">Вадим</span>
+        </a>
+        <a href="#panel-oksana" class="hero-tab" id="tab-oksana" role="tab" aria-selected="false" aria-controls="panel-oksana" data-hero-tab="oksana">
+          <span class="mono hero-tab__num">02</span>
+          <span class="hero-tab__name">Оксана Борисюк</span>
+          <span class="hero-tab__short" aria-hidden="true">Оксана</span>
+        </a>
+        <a href="#panel-serhiy" class="hero-tab" id="tab-serhiy" role="tab" aria-selected="false" aria-controls="panel-serhiy" data-hero-tab="serhiy">
+          <span class="mono hero-tab__num">03</span>
+          <span class="hero-tab__name">Сергій Колесниченко</span>
+          <span class="hero-tab__short" aria-hidden="true">Сергій</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ГЕРОЙ 1: ВАДИМ ЛАЗАРУК (активний першим) -->
+    <article class="hero-panel is-active" id="panel-vadym" role="tabpanel" aria-labelledby="tab-vadym" data-hero="vadym">
+      <div class="g12 hero__spread">
+        <aside class="col-1-4 hero__aside">
+          <div class="hero__sticky">
+            <p class="mono hero__role"><span class="accent">01 / 03</span> · фотограф</p>
+            <h2 class="hero__name">Вадим Лазарук</h2>
+            <figure class="photo-box hero__portrait hero__gallery curtain-reveal" data-gallery="vadym">
+              <img
+                class="hero__gallery-img is-active"
+                data-gallery-idx="0"
+                src="images/vadym-1-1600.jpg"
+                srcset="images/vadym-1-900.jpg 900w, images/vadym-1-1600.jpg 1600w"
+                sizes="(min-width: 1240px) 377px, (min-width: 960px) 32vw, 100vw"
+                width="1600"
+                height="1067"
+                alt="Вадим Лазарук сидить за столом із відкритим ноутбуком у студії з теплим світлом"
+                decoding="async"
+              >
+              <img
+                class="hero__gallery-img"
+                data-gallery-idx="1"
+                src="images/vadym-2-1600.jpg"
+                srcset="images/vadym-2-900.jpg 900w, images/vadym-2-1600.jpg 1600w"
+                sizes="(min-width: 1240px) 377px, (min-width: 960px) 32vw, 100vw"
+                width="1600"
+                height="1067"
+                alt="Вадим Лазарук працює за ноутбуком в Adobe Lightroom у темній студії"
+                loading="lazy"
+                decoding="async"
+              >
+              <img
+                class="hero__gallery-img"
+                data-gallery-idx="2"
+                src="images/vadym-3-1600.jpg"
+                srcset="images/vadym-3-900.jpg 900w, images/vadym-3-1600.jpg 1600w"
+                sizes="(min-width: 1240px) 377px, (min-width: 960px) 32vw, 100vw"
+                width="1600"
+                height="1067"
+                alt="Вадим Лазарук стоїть із ноутбуком у руках на тлі теплої лампи"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+
+            <div class="hero__thumbs" role="group" aria-label="Кадри з Вадимом Лазаруком">
+              <button type="button" class="hero__thumb is-active" data-thumb="0" aria-pressed="true" aria-label="Кадр 1 — портрет">
+                <img src="images/vadym-1-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="hero__thumb" data-thumb="1" aria-pressed="false" aria-label="Кадр 2 — за роботою">
+                <img src="images/vadym-2-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="hero__thumb" data-thumb="2" aria-pressed="false" aria-label="Кадр 3 — із ноутбуком">
+                <img src="images/vadym-3-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="col-5-12 hero__main">
+          <blockquote class="hero__pull" data-scroll-frame="0">
+            <p>«Я&nbsp;сприймаю ШІ не як заміну спеціалісту, а&nbsp;як інструмент, який дозволяє швидше працювати, експериментувати та приділяти більше уваги творчій складовій»</p>
+          </blockquote>
+
+          <div class="ledger" data-ledger="vadym" data-scroll-frame="1">
+            <div class="ledger__head">
+              <span class="mono ledger__count">Розмова · 3 питання</span>
+              <button type="button" class="ledger__all" data-ledger-all aria-expanded="false">
+                <span class="when-closed">Розгорнути всі питання</span>
+                <span class="when-open">Згорнути питання</span>
+              </button>
+            </div>
+
+            <div class="ledger__item is-open" id="vadym-q1">
+              <button type="button" class="ledger__trigger" aria-expanded="true" aria-controls="vadym-a1" data-q-index="1">
+                <span class="mono ledger__idx">[01]</span>
+                <span class="ledger__q">Яку одну технологію ви точно взяли б із собою в&nbsp;нову професійну реальність?</span>
+                <span class="ledger__icon" aria-hidden="true"></span>
+              </button>
+              <div class="ledger__panel" id="vadym-a1">
+                <div class="ledger__body">
+                  <p>Сучасну бездзеркальну камеру&nbsp;— основний робочий інструмент для творчих ідей і&nbsp;контенту. Але одразу застерігає: уже не уявляє роботи без штучного інтелекту, який забирає рутину&nbsp;— відбір, обробку, ретуш, роботу з&nbsp;відео.</p>
+                  <blockquote class="quote"><p>«Я&nbsp;сприймаю ШІ не як заміну спеціалісту, а&nbsp;як інструмент, який дозволяє швидше працювати, експериментувати та приділяти більше уваги творчій складовій»</p></blockquote>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger__item" id="vadym-q2">
+              <button type="button" class="ledger__trigger" aria-expanded="false" aria-controls="vadym-a2" data-q-index="2">
+                <span class="mono ledger__idx">[02]</span>
+                <span class="ledger__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span>
+                <span class="ledger__icon" aria-hidden="true"></span>
+              </button>
+              <div class="ledger__panel" id="vadym-a2">
+                <div class="ledger__body">
+                  <p>Творчий погляд, відчуття композиції, світла, кольору та вміння працювати з&nbsp;людьми. За 15&nbsp;років роботи Вадим переконався, що хороший результат залежить не лише від техніки: важливо побачити кадр, відчути момент і&nbsp;реалізувати задум у&nbsp;непередбачуваних умовах.</p>
+                  <blockquote class="quote"><p>«Технології можуть змінюватися, камери ставати розумнішими, а&nbsp;програми автоматизувати дедалі більше процесів, але бачення фотографа чи відеографа вони повністю не замінять»</p></blockquote>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger__item" id="vadym-q3">
+              <button type="button" class="ledger__trigger" aria-expanded="false" aria-controls="vadym-a3" data-q-index="3">
+                <span class="mono ledger__idx">[03]</span>
+                <span class="ledger__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span>
+                <span class="ledger__icon" aria-hidden="true"></span>
+              </button>
+              <div class="ledger__panel" id="vadym-a3">
+                <div class="ledger__body">
+                  <p>Швидко опановувати нові: камери, формати й&nbsp;програми в&nbsp;індустрії змінюються постійно, а&nbsp;ШІ зараз перебудовує звичні процеси. Знання конкретних інструментів дає фундамент, але справжня перевага&nbsp;— у&nbsp;розумінні принципів своєї роботи.</p>
+                  <blockquote class="quote"><p>«Сьогодні потрібно не просто вміти працювати з&nbsp;інструментами, а&nbsp;розуміти, як за їхньою допомогою отримати найкращий результат»</p></blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section class="review" aria-labelledby="vadym-review-title" data-scroll-frame="2">
+            <p id="vadym-review-title" class="mono sec-label review__label">Відгук про ноутбук</p>
+            <ul class="review__metrics" aria-label="Ключові показники тестування">
+              <li class="metric">
+                <span class="metric__val"><span class="metric__num">15</span> <span class="metric__unit">років</span></span>
+                <span class="metric__cap">знімає фото й&nbsp;відео</span>
+              </li>
+              <li class="metric">
+                <span class="metric__val"><span class="metric__num">~20%</span> <span class="metric__unit">заряду</span></span>
+                <span class="metric__cap">за дві-три години</span>
+              </li>
+            </ul>
+            <div class="review__prose">
+              <p>Вадим 15&nbsp;років знімає фото й&nbsp;відео і&nbsp;перевіряв ноутбук на своїй щоденній роботі: обробка світлин, ретуш, монтаж. Вадим одразу відзначив дизайн та екран: тонкий преміальний корпус із приємних на дотик матеріалів і&nbsp;дисплей із насиченими кольорами, глибоким чорним і&nbsp;високою контрастністю. Для людини, яка щодня займається колорокорекцією знімків, це робочий інструмент, а&nbsp;не естетика, а&nbsp;частота оновлення 120&nbsp;Гц додає плавності в&nbsp;роботі з&nbsp;інтерфейсом.</p>
+              <p>Другий сюрприз&nbsp;— автономність з&nbsp;одночасно відкритими Lightroom, Photoshop, DaVinci Resolve та Chrome за дві-три години ноутбук втратив лише близько 20% заряду.</p>
+              <blockquote class="quote"><p>«У&nbsp;звичайному режимі, коли немає постійного максимального навантаження, автономність має бути ще кращою. Це робить його цікавим варіантом для роботи поза офісом, у&nbsp;коворкінгу або під час подорожей»</p></blockquote>
+              <p>По окремості програми працюють комфортно&nbsp;— і&nbsp;Photoshop із генеративними інструментами, і&nbsp;Lightroom, і&nbsp;DaVinci Resolve. Обмеження з'являються, лише коли кілька ресурсомістких програм тиснуть одночасно, і&nbsp;сам герой називає це питанням позиціонування, а&nbsp;не поломки: нейропроцесор AMD прискорює підтримувані ШІ-функції, але результат залежить від програм, обсягу памʼяті та того, як вони використовують процесор і&nbsp;графіку.</p>
+            </div>
+            <span class="read-end" data-hero="vadym" aria-hidden="true"></span>
+          </section>
+
+          <div class="hero__footer">
+            <a href="#panel-oksana" class="hero__next" data-hero-jump="oksana">
+              <span class="mono hero__next-k">Наступна історія</span>
+              <span class="hero__next-v">Оксана Борисюк <span class="muted">· MODUS X</span> <span class="hero__next-arrow" aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ГЕРОЙ 2: ОКСАНА БОРИСЮК -->
+    <article class="hero-panel" id="panel-oksana" role="tabpanel" aria-labelledby="tab-oksana" data-hero="oksana" hidden="until-found">
+      <div class="g12 hero__spread">
+        <aside class="col-1-4 hero__aside">
+          <div class="hero__sticky">
+            <p class="mono hero__role"><span class="accent">02 / 03</span> · <span class="nw">MODUS X (Група ДТЕК)</span></p>
+            <h2 class="hero__name">Оксана Борисюк</h2>
+
+            <figure class="photo-box hero__portrait hero__gallery curtain-reveal" data-gallery="oksana">
+              <img
+                class="hero__gallery-img is-active"
+                data-gallery-idx="0"
+                src="images/oksana-1-1600.jpg"
+                srcset="images/oksana-1-900.jpg 900w, images/oksana-1-1600.jpg 1600w"
+                sizes="(min-width: 1240px) 377px, (min-width: 960px) 32vw, 100vw"
+                width="1600"
+                height="1067"
+                alt="Оксана Борисюк сидить у кріслі з відкритим ноутбуком і дивиться в камеру"
+                decoding="async"
+              >
+              <img
+                class="hero__gallery-img"
+                data-gallery-idx="1"
+                src="images/oksana-2-1600.jpg"
+                srcset="images/oksana-2-900.jpg 900w, images/oksana-2-1600.jpg 1600w"
+                sizes="(min-width: 1240px) 377px, (min-width: 960px) 32vw, 100vw"
+                width="1600"
+                height="1067"
+                alt="Оксана Борисюк працює за відкритим ноутбуком із руками на клавіатурі"
+                loading="lazy"
+                decoding="async"
+              >
+              <img
+                class="hero__gallery-img"
+                data-gallery-idx="2"
+                src="images/oksana-3-1600.jpg"
+                srcset="images/oksana-3-900.jpg 900w, images/oksana-3-1600.jpg 1600w"
+                sizes="(min-width: 1240px) 377px, (min-width: 960px) 32vw, 100vw"
+                width="1600"
+                height="1067"
+                alt="Оксана Борисюк стоїть із ноутбуком у руках на тлі теплого світла торшера"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+
+            <div class="hero__thumbs" role="group" aria-label="Кадри з Оксаною Борисюк">
+              <button type="button" class="hero__thumb is-active" data-thumb="0" aria-pressed="true" aria-label="Кадр 1 — портрет">
+                <img src="images/oksana-1-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="hero__thumb" data-thumb="1" aria-pressed="false" aria-label="Кадр 2 — за роботою">
+                <img src="images/oksana-2-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="hero__thumb" data-thumb="2" aria-pressed="false" aria-label="Кадр 3 — із ноутбуком">
+                <img src="images/oksana-3-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="col-5-12 hero__main">
+          <blockquote class="hero__pull" data-scroll-frame="0">
+            <p>«Нова точка відліку для мене&nbsp;— це не робити стару роботу швидше за допомогою ШІ, а&nbsp;переосмислити, як цю роботу потрібно організувати сьогодні»</p>
+          </blockquote>
+
+          <div class="ledger" data-ledger="oksana" data-scroll-frame="1">
+            <div class="ledger__head">
+              <span class="mono ledger__count">Розмова · 5 питань</span>
+              <button type="button" class="ledger__all" data-ledger-all aria-expanded="false">
+                <span class="when-closed">Розгорнути всі питання</span>
+                <span class="when-open">Згорнути питання</span>
+              </button>
+            </div>
+
+            <div class="ledger__item is-open" id="oksana-q1">
+              <button type="button" class="ledger__trigger" aria-expanded="true" aria-controls="oksana-a1" data-q-index="1">
+                <span class="mono ledger__idx">[01]</span>
+                <span class="ledger__q">Яку одну технологію ви точно взяли б із собою в&nbsp;нову професійну реальність?</span>
+                <span class="ledger__icon" aria-hidden="true"></span>
+              </button>
+              <div class="ledger__panel" id="oksana-a1">
+                <div class="ledger__body">
+                  <p>Великі мовні моделі. Вони знімають залежність від конкретного набору інструментів: те, що раніше вимагало впевненого володіння SQL, Python чи Power BI, тепер починається з&nbsp;розмови з&nbsp;ШІ, а&nbsp;знання статистики, аналітики та бізнес-процесів переносяться на нові задачі.</p>
+                  <blockquote class="quote"><p>«Якби я&nbsp;могла взяти лише одну технологію, обрала б LLM. Не замість професійних знань, а&nbsp;як спосіб застосовувати їх у&nbsp;значно ширшому колі задач»</p></blockquote>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger__item" id="oksana-q2">
+              <button type="button" class="ledger__trigger" aria-expanded="false" aria-controls="oksana-a2" data-q-index="2">
+                <span class="mono ledger__idx">[02]</span>
+                <span class="ledger__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span>
+                <span class="ledger__icon" aria-hidden="true"></span>
+              </button>
+              <div class="ledger__panel" id="oksana-a2">
+                <div class="ledger__body">
+                  <p>Постановка задач, критичне мислення та робота з&nbsp;людьми. ШІ допоможе виконати задачу, але спершу хтось має визначити, чи варто її взагалі виконувати; навіть дуже переконлива відповідь ШІ може бути неправильною. А&nbsp;створити рішення&nbsp;— лише півсправи.</p>
+                  <blockquote class="quote"><p>«Створити технологічне рішення часто простіше, ніж забезпечити його використання. Потрібно пояснити цінність, змінити звички, побудувати довіру»</p></blockquote>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger__item" id="oksana-q3">
+              <button type="button" class="ledger__trigger" aria-expanded="false" aria-controls="oksana-a3" data-q-index="3">
+                <span class="mono ledger__idx">[03]</span>
+                <span class="ledger__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span>
+                <span class="ledger__icon" aria-hidden="true"></span>
+              </button>
+              <div class="ledger__panel" id="oksana-a3">
+                <div class="ledger__body">
+                  <p>Швидко опановувати нові. Карʼєра Оксани пройшла через SQL, Python, BI-платформи та AI-агентів; фундаментальні знання дозволяють переносити експертизу на нові технології, а&nbsp;не починати щоразу майже з&nbsp;нуля. Швидко навчатися не означає вивчати все підряд: спершу задача, потім інструмент.</p>
+                  <blockquote class="quote"><p>«Знання конкретного інструмента дає перевагу сьогодні. Здатність швидко опановувати нові дозволяє зберігати цю перевагу, коли технології змінюються»</p></blockquote>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger__item" id="oksana-q4">
+              <button type="button" class="ledger__trigger" aria-expanded="false" aria-controls="oksana-a4" data-q-index="4">
+                <span class="mono ledger__idx">[04]</span>
+                <span class="ledger__q">Що ви відновлювали б насамперед, якби втратили звичні інструменти, процеси та інфраструктуру?</span>
+                <span class="ledger__icon" aria-hidden="true"></span>
+              </button>
+              <div class="ledger__panel" id="oksana-a4">
+                <div class="ledger__body">
+                  <p>Доступ до ключових знань і&nbsp;взаємодію з&nbsp;людьми: над якими задачами працюємо, які рішення ухвалені, хто за що відповідає, де зберігається критична інформація. Технологічне середовище, інструменти спільної роботи, аналітики та AI-автоматизації, вже після цього. Старі процеси автоматично відновлювати б не стала.</p>
+                  <blockquote class="quote"><p>«Пріоритет&nbsp;— відновити здатність команди працювати й&nbsp;ухвалювати рішення, а&nbsp;не просто повернути звичний набір програм»</p></blockquote>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger__item" id="oksana-q5">
+              <button type="button" class="ledger__trigger" aria-expanded="false" aria-controls="oksana-a5" data-q-index="5">
+                <span class="mono ledger__idx">[05]</span>
+                <span class="ledger__q">Професійна деформація чи нова точка відліку?</span>
+                <span class="ledger__icon" aria-hidden="true"></span>
+              </button>
+              <div class="ledger__panel" id="oksana-a5">
+                <div class="ledger__body">
+                  <p>Нова точка відліку, хоча деформація теж присутня: Оксана автоматично шукає можливості застосувати ШІ до повторюваних задач. Але автоматизувати процес і&nbsp;створити бізнес-цінність&nbsp;— не одне й&nbsp;те саме.</p>
+                  <blockquote class="quote"><p>«Можна розробити складного AI-агента, яким ніхто не користуватиметься. А&nbsp;можна змінити один простий процес і&nbsp;заощадити команді сотні робочих годин»</p></blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section class="review" aria-labelledby="oksana-review-title" data-scroll-frame="2">
+            <p id="oksana-review-title" class="mono sec-label review__label">Відгук про ноутбук</p>
+            <ul class="review__metrics" aria-label="Ключові показники тестування">
+              <li class="metric">
+                <span class="metric__val"><span class="metric__num">три</span> <span class="metric__unit">години</span></span>
+                <span class="metric__cap">тестування</span>
+              </li>
+              <li class="metric">
+                <span class="metric__val"><span class="metric__pre">менше ніж</span> <span class="metric__num">10%</span></span>
+                <span class="metric__cap">заряду</span>
+              </li>
+            </ul>
+            <div class="review__prose">
+              <p>Оксана впроваджує штучний інтелект у&nbsp;велику компанію, тому перевіряла ноутбук на типовому робочому дні: одночасно відкриті Microsoft Teams, Outlook, браузер із великою кількістю вкладок, Excel та AI-інструменти.</p>
+              <blockquote class="quote"><p>«Для мене важливо, щоб ноутбук справлявся з&nbsp;усім цим без затримок, адже я&nbsp;постійно перемикаюся між зустрічами та документами. Під час тестування перемикання між вкладками було швидким, без помітних затримок. При цьому ноутбук працював безшумно»</p></blockquote>
+              <p>Це особливо комфортно під час відеозустрічей і&nbsp;тривалої роботи, коли не хочеться відволікатися на шум вентилятора або чекати, поки відкриється потрібна програма. Автономність стала найбільш відчутним відкриттям: за три години тестування ноутбук витратив менше ніж 10% заряду.</p>
+              <blockquote class="quote"><p>«Такий результат означає, що під час роботи поза офісом я&nbsp;можу значно менше хвилюватися про пошук розетки. Поєднання швидкої роботи, безшумності та низького споживання заряду&nbsp;— одна з&nbsp;найсильніших сторін цього ноутбука»</p></blockquote>
+            </div>
+            <span class="read-end" data-hero="oksana" aria-hidden="true"></span>
+          </section>
+
+          <div class="hero__footer">
+            <a href="#panel-serhiy" class="hero__next" data-hero-jump="serhiy">
+              <span class="mono hero__next-k">Наступна історія</span>
+              <span class="hero__next-v">Сергій Колесниченко <span class="muted">· COO uCloud</span> <span class="hero__next-arrow" aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ГЕРОЙ 3: СЕРГІЙ КОЛЕСНИЧЕНКО -->
+    <article class="hero-panel" id="panel-serhiy" role="tabpanel" aria-labelledby="tab-serhiy" data-hero="serhiy" hidden="until-found">
+      <div class="g12 hero__spread">
+        <aside class="col-1-4 hero__aside">
+          <div class="hero__sticky">
+            <p class="mono hero__role"><span class="accent">03 / 03</span> · COO uCloud</p>
+            <h2 class="hero__name">Сергій Колесниченко</h2>
+            <figure class="photo-box hero__portrait hero__gallery curtain-reveal" data-gallery="serhiy">
+              <img
+                class="hero__gallery-img is-active"
+                data-gallery-idx="0"
+                src="images/serhiy-1-1600.jpg"
+                srcset="images/serhiy-1-900.jpg 900w, images/serhiy-1-1600.jpg 1600w"
+                sizes="(min-width: 1240px) 377px, (min-width: 960px) 32vw, 100vw"
+                width="1600"
+                height="1067"
+                alt="Сергій Колесниченко сидить за столом із відкритим ноутбуком і усміхається"
+                decoding="async"
+              >
+              <img
+                class="hero__gallery-img"
+                data-gallery-idx="1"
+                src="images/serhiy-2-1600.jpg"
+                srcset="images/serhiy-2-900.jpg 900w, images/serhiy-2-1600.jpg 1600w"
+                sizes="(min-width: 1240px) 377px, (min-width: 960px) 32vw, 100vw"
+                width="1600"
+                height="1067"
+                alt="Сергій Колесниченко переглядає dev.ua на відкритому ноутбуці"
+                loading="lazy"
+                decoding="async"
+              >
+              <img
+                class="hero__gallery-img"
+                data-gallery-idx="2"
+                src="images/serhiy-3-1600.jpg"
+                srcset="images/serhiy-3-900.jpg 900w, images/serhiy-3-1600.jpg 1600w"
+                sizes="(min-width: 1240px) 377px, (min-width: 960px) 32vw, 100vw"
+                width="1600"
+                height="1067"
+                alt="Сергій Колесниченко стоїть із закритим ноутбуком у руках"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+
+            <div class="hero__thumbs" role="group" aria-label="Кадри із Сергієм Колесниченком">
+              <button type="button" class="hero__thumb is-active" data-thumb="0" aria-pressed="true" aria-label="Кадр 1 — портрет">
+                <img src="images/serhiy-1-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="hero__thumb" data-thumb="1" aria-pressed="false" aria-label="Кадр 2 — за роботою">
+                <img src="images/serhiy-2-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="hero__thumb" data-thumb="2" aria-pressed="false" aria-label="Кадр 3 — портрет стоячи">
+                <img src="images/serhiy-3-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="col-5-12 hero__main">
+          <blockquote class="hero__pull" data-scroll-frame="0">
+            <p>«Сотня дітлахів із ChatGPT не отримає експертизи, якщо дати їм попрацювати в&nbsp;щитку руками. Мусить існувати початкова база знань у&nbsp;голові, щоб далі вона могла поповнюватись»</p>
+          </blockquote>
+
+          <div class="ledger" data-ledger="serhiy">
+            <div class="ledger__head">
+              <span class="mono ledger__count">Розмова · 2 питання</span>
+              <button type="button" class="ledger__all" data-ledger-all aria-expanded="false">
+                <span class="when-closed">Розгорнути всі питання</span>
+                <span class="when-open">Згорнути питання</span>
+              </button>
+            </div>
+
+            <div class="ledger__item is-open" id="serhiy-q1">
+              <button type="button" class="ledger__trigger" aria-expanded="true" aria-controls="serhiy-a1" data-q-index="1">
+                <span class="mono ledger__idx">[01]</span>
+                <span class="ledger__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span>
+                <span class="ledger__icon" aria-hidden="true"></span>
+              </button>
+              <div class="ledger__panel" id="serhiy-a1">
+                <div class="ledger__body">
+                  <p>Вміння працювати руками та своєю головою одночасно. Нові інструменти, на кшталт LLM, швидко підтягнуть новачків до мінімально необхідної бази, але знання конвертуються в&nbsp;застосовувані навички саме через дій.</p>
+                  <blockquote class="quote"><p>«Мій улюблений приклад&nbsp;— це електрик. ChatGPT може написати тисячу рядків про небезпечність електричного струму і&nbsp;різні ризики роботи з&nbsp;ним, але поки електрик не полізе в&nbsp;щиток, поки його пару раз не уразить струмом, поки він не зробить коротке замикання, він не зможе навіть вважатись електриком і&nbsp;не виконає елементарних дій. Його розуміння виникає не від читання самарі підручника з&nbsp;налаштування електроустановок, а&nbsp;від практичних дій, які грунтуються на накопичених знаннях»</p></blockquote>
+                  <p>Друге&nbsp;— накопичення експертизи конкретної людини, допоки її немає, навіть наявність найпросунутіших інструментів нічого не дасть.</p>
+                  <blockquote class="quote"><p>«Допоки у&nbsp;людини не буде досвіду, експертизи, навіть наявність в&nbsp;її розпорядженні просунутих сучасних інструментів нічого не дасть»</p></blockquote>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger__item" id="serhiy-q2" data-scroll-frame="1">
+              <button type="button" class="ledger__trigger" aria-expanded="false" aria-controls="serhiy-a2" data-q-index="2">
+                <span class="mono ledger__idx">[02]</span>
+                <span class="ledger__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span>
+                <span class="ledger__icon" aria-hidden="true"></span>
+              </button>
+              <div class="ledger__panel" id="serhiy-a2">
+                <div class="ledger__body">
+                  <p>Гнучкість розуму: можливість швидко тестувати нові інструменти й&nbsp;розуміти, яку користь конкретна людина отримає від їх використання. Але, наголошує Сергій, це повʼязані речі&nbsp;— знати конкретні інструменти й&nbsp;опановувати нові.</p>
+                  <blockquote class="quote"><p>«Людина мусить на щось спиратись, на якийсь попередній нехай і&nbsp;мінімальний досвід, щоб вивчати щось нове, тому що нове добре вивчається через порівняння із тим, що людина вже знає, через аналогію і&nbsp;пошук спільного і&nbsp;розбіжностей»</p></blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section class="review" aria-labelledby="serhiy-review-title" data-scroll-frame="2">
+            <p id="serhiy-review-title" class="mono sec-label review__label">Ноутбук у роботі керівника</p>
+            <ul class="review__metrics" aria-label="Параметри платформи">
+              <li class="metric">
+                <span class="metric__val"><span class="metric__num">10</span> <span class="metric__unit">ядер</span></span>
+                <span class="metric__cap">20&nbsp;потоків, до 5,0&nbsp;ГГц</span>
+              </li>
+              <li class="metric">
+                <span class="metric__val"><span class="metric__pre">до</span> <span class="metric__num">50</span> <span class="metric__unit">TOPS</span></span>
+                <span class="metric__cap">нейропроцесор XDNA&nbsp;2</span>
+              </li>
+            </ul>
+            <div class="review__prose">
+              <p>Свої сценарії, постійне перемикання між листуванням, дзвінками, кодом і&nbsp;документацією, Сергій пробував на тому ж ASUS&nbsp;Zenbook&nbsp;S&nbsp;16 на AMD&nbsp;Ryzen™&nbsp;AI&nbsp;9&nbsp;465: процесор із 10&nbsp;ядрами, 20&nbsp;потоками та тактовою частотою до 5,0&nbsp;ГГц розрахований саме на режими багатозадачності, а&nbsp;нейропроцесор XDNA&nbsp;2 на 50&nbsp;TOPS бере на себе ШІ-навантаження.</p>
+            </div>
+            <span class="read-end" data-hero="serhiy" aria-hidden="true"></span>
+          </section>
+
+          <div class="hero__footer">
+            <a href="#panel-vadym" class="hero__next" data-hero-jump="vadym">
+              <span class="mono hero__next-k">Наступна історія</span>
+              <span class="hero__next-v">Вадим Лазарук <span class="muted">· фотограф</span> <span class="hero__next-arrow" aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Екран 6 (Частина 1): Живий морф теми на ключових характеристиках -->
+  <section class="beige-band" id="specs-band" aria-label="Ключові характеристики платформи" data-track="specs_view">
+    <div class="wrap beige-band__grid">
+      <div class="bstat">
+        <div class="bstat__clip">
+          <p class="bstat__val"><span class="bstat__num" data-reel="04,08,10">10</span> <span class="bstat__unit">ядер</span></p>
+        </div>
+        <p class="bstat__cap">і&nbsp;20&nbsp;потоків</p>
+      </div>
+      <div class="bstat">
+        <div class="bstat__clip">
+          <p class="bstat__val"><span class="bstat__pre">до</span> <span class="bstat__num" data-reel="16,32,50">50</span> <span class="bstat__unit">TOPS</span></p>
+        </div>
+        <p class="bstat__cap">нейропроцесор AMD&nbsp;XDNA&nbsp;2</p>
+      </div>
+      <div class="bstat">
+        <div class="bstat__clip">
+          <p class="bstat__val"><span class="bstat__num" data-reel="08,16,32">32</span> <span class="bstat__unit">ГБ</span></p>
+        </div>
+        <p class="bstat__cap">оперативної памʼяті LPDDR5X</p>
+      </div>
+      <div class="bstat">
+        <div class="bstat__clip">
+          <p class="bstat__val"><span class="bstat__num" data-reel="60,90,120">120</span> <span class="bstat__unit">Гц</span></p>
+        </div>
+        <p class="bstat__cap">16-дюймовий OLED, 2880&nbsp;×&nbsp;1800</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Екран 6 (Частина 2): Горизонтальна панорамна вітрина «Залізо» (на мобільному та без JS — вертикальна таблиця) -->
+  <section class="hw" id="hardware" aria-labelledby="hw-title">
+    <div class="spec-stage" data-spec-stage>
+      <div class="spec-sticky">
+        <div class="wrap rule-draw hw__rule" aria-hidden="true"></div>
+        <div class="wrap g12 hw__head">
+          <p class="col-1-3 mono sec-label">Залізо</p>
+          <h2 id="hw-title" class="col-4-8 hw__title">
+            <span class="line-mask"><span class="line-mask__in" data-kinetic-words>Ноутбук, який витримує різні уявлення про роботу</span></span>
+          </h2>
+          <p class="col-9-12 hw__intro reveal">Фотограф рахує кольори й&nbsp;години без розетки, аналітик&nbsp;— вкладки й&nbsp;відеозустрічі, керівник&nbsp;— швидкість перемикання між задачами. Під ці різні сценарії в&nbsp;ASUS&nbsp;Zenbook&nbsp;S&nbsp;16 стоїть одна платформа.</p>
+        </div>
+
+        <div class="wrap spec-ruler" aria-label="Прогрес огляду характеристик">
+          <div class="spec-ruler__meta">
+            <span class="mono spec-ruler__idx" data-spec-idx>01</span>
+            <span class="mono spec-ruler__sep" aria-hidden="true">/</span>
+            <span class="mono spec-ruler__total">04</span>
+            <span class="spec-ruler__name" data-spec-name>Процесор</span>
+          </div>
+          <div class="spec-ruler__bar" role="group" aria-label="Швидкий перехід до характеристики">
+            <span class="spec-ruler__track" aria-hidden="true"><span class="spec-ruler__fill"></span></span>
+            <button type="button" class="spec-ruler__stop is-active" data-spec-jump="0" aria-current="step"><span class="mono">01</span> <span class="spec-ruler__stop-t">Процесор</span></button>
+            <button type="button" class="spec-ruler__stop" data-spec-jump="1"><span class="mono">02</span> <span class="spec-ruler__stop-t">NPU</span></button>
+            <button type="button" class="spec-ruler__stop" data-spec-jump="2"><span class="mono">03</span> <span class="spec-ruler__stop-t">Памʼять</span></button>
+            <button type="button" class="spec-ruler__stop" data-spec-jump="3"><span class="mono">04</span> <span class="spec-ruler__stop-t">Дисплей</span></button>
+          </div>
+        </div>
+
+        <div class="wrap spec-viewport">
+          <div class="spec-track" data-spec-table>
+            <article class="spec-slide is-current" data-spec-row="processor" data-spec-title="Процесор">
+              <div class="g12 spec-slide__grid">
+                <div class="col-1-5 spec-slide__text">
+                  <div class="spec-row__head">
+                    <span class="mono spec-row__num">01</span>
+                    <h3 class="spec-row__title">Процесор</h3>
+                  </div>
+                  <div class="spec-row__body">
+                    <p>Основний ресурс машини&nbsp;— процесор AMD&nbsp;Ryzen™&nbsp;AI&nbsp;9&nbsp;465: 10&nbsp;ядер і&nbsp;20&nbsp;потоків на архітектурах Zen&nbsp;5 та Zen&nbsp;5c, тактова частота до 5,0&nbsp;ГГц. Поєднання двох типів ядер дає баланс між продуктивністю та енергоефективністю: важкі задачі отримують швидкі ядра, фонові&nbsp;— економні. Для користувача це означає можливість тримати відкритими документи, таблиці, браузер і&nbsp;професійні застосунки одночасно, не чекаючи, поки система «прокинеться».</p>
+                  </div>
+                </div>
+                <figure class="col-7-12 photo-box spec-slide__photo">
+                  <img
+                    src="images/detail-stickers-1200.jpg"
+                    sizes="(min-width: 1024px) 52vw, 100vw"
+                    width="1200"
+                    height="800"
+                    alt="Фірмові наліпки AMD&nbsp;Ryzen&nbsp;AI&nbsp;9 та AMD Radeon біля клавіатури ноутбука"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </figure>
+              </div>
+            </article>
+
+            <article class="spec-slide" data-spec-row="npu" data-spec-title="ШІ на рівні платформи">
+              <div class="g12 spec-slide__grid">
+                <div class="col-1-5 spec-slide__text">
+                  <div class="spec-row__head">
+                    <span class="mono spec-row__num">02</span>
+                    <h3 class="spec-row__title">ШІ на рівні платформи</h3>
+                  </div>
+                  <div class="spec-row__body">
+                    <p>Головна особливість платформи&nbsp;— вбудований нейропроцесор AMD&nbsp;XDNA&nbsp;2 з&nbsp;продуктивністю до 50&nbsp;TOPS. Це спеціалізований блок для ШІ-завдань: обробка зображень, функції відеоконференцій, локальні AI-моделі та інші оптимізовані для NPU операції виконуються прямо на пристрої. Нейропроцесор не замінює процесор і&nbsp;графіку, а&nbsp;доповнює їх: CPU бере на себе загальні обчислення, GPU&nbsp;— графіку, NPU&nbsp;— підтримувані ШІ-навантаження. Саме цей розподіл робить ноутбук готовим до сценаріїв, у&nbsp;яких ШІ щойно стає частиною щоденної роботи.</p>
+                  </div>
+                </div>
+                <figure class="col-7-12 photo-box spec-slide__photo">
+                  <img
+                    src="images/specs-1600.jpg"
+                    srcset="images/specs-900.jpg 900w, images/specs-1600.jpg 1600w"
+                    sizes="(min-width: 1024px) 52vw, 100vw"
+                    width="1600"
+                    height="1067"
+                    alt="Відкритий ноутбук на круглому столику, вигляд згори на клавіатуру та екран AMD&nbsp;Ryzen&nbsp;AI"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </figure>
+              </div>
+            </article>
+
+            <article class="spec-slide" data-spec-row="memory" data-spec-title="Памʼять і накопичувач">
+              <div class="g12 spec-slide__grid">
+                <div class="col-1-5 spec-slide__text">
+                  <div class="spec-row__head">
+                    <span class="mono spec-row__num">03</span>
+                    <h3 class="spec-row__title">Памʼять і&nbsp;накопичувач</h3>
+                  </div>
+                  <div class="spec-row__body">
+                    <p>32&nbsp;ГБ оперативної памʼяті LPDDR5X і&nbsp;SSD на 2&nbsp;ТБ із підтримкою PCIe&nbsp;4.0&nbsp;— простір для великих проєктів: медіатек, локальних моделей, десятків відкритих програм без необхідності щовечора чистити диск.</p>
+                  </div>
+                </div>
+                <figure class="col-7-12 photo-box spec-slide__photo">
+                  <img
+                    src="images/detail-ports-1200.jpg"
+                    sizes="(min-width: 1024px) 52vw, 100vw"
+                    width="1200"
+                    height="800"
+                    alt="Торець тонкого корпусу ноутбука з портами"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </figure>
+              </div>
+            </article>
+
+            <article class="spec-slide" data-spec-row="display" data-spec-title="Дисплей">
+              <div class="g12 spec-slide__grid">
+                <div class="col-1-5 spec-slide__text">
+                  <div class="spec-row__head">
+                    <span class="mono spec-row__num">04</span>
+                    <h3 class="spec-row__title">Дисплей</h3>
+                  </div>
+                  <div class="spec-row__body">
+                    <p>16-дюймовий OLED, 2880&nbsp;×&nbsp;1800, 120&nbsp;Гц, співвідношення сторін 16:10. Екран охоплює 100% колірного простору DCI-P3, має сертифікацію Pantone Validated і&nbsp;пікову яскравість до 1100&nbsp;ніт у&nbsp;режимі HDR.</p>
+                  </div>
+                </div>
+                <figure class="col-7-12 photo-box spec-slide__photo">
+                  <img
+                    src="images/detail-display-1200.jpg"
+                    sizes="(min-width: 1024px) 52vw, 100vw"
+                    width="1200"
+                    height="800"
+                    alt="Відкритий 16-дюймовий OLED-дисплей ноутбука у тричвертному ракурсі на темному столі"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </figure>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Фінал: Архітектурний колофон 6 + 6 MTI -->
+  <section class="sec signoff wrap" id="signoff" aria-label="Партнери">
+    <div class="rule-draw" aria-hidden="true"></div>
+    <div class="g12 signoff__grid">
+      <figure class="col-1-6 photo-box signoff__photo curtain-reveal">
+        <img
+          src="images/mti-1600.jpg"
+          srcset="images/mti-900.jpg 900w, images/mti-1600.jpg 1600w"
+          sizes="(min-width: 1240px) 578px, (min-width: 960px) 46vw, 100vw"
+          width="1600"
+          height="1067"
+          alt="Руки на клавіатурі ноутбука, на екрані відкрито каталог сайту MTI"
+          decoding="async"
+        >
+      </figure>
+
+      <div class="col-7-12 signoff__content reveal">
+        <p class="signoff__text">Ноутбук ASUS&nbsp;Zenbook&nbsp;S&nbsp;16 можна придбати у&nbsp;<a class="signoff__link" href="https://mti.ua/" target="_blank" rel="noopener noreferrer" data-ga-event="click_mti">MTI</a>&nbsp;— дистриб’ютора рішень на базі процесорів <a class="signoff__link" href="https://www.amd.com/en.html" target="_blank" rel="noopener noreferrer" data-ga-event="click_amd">AMD</a>.</p>
+        <div class="signoff__meta">
+          <div class="lockup lockup--lg" role="img" aria-label="AMD та MTI">
+            <img src="images/logo-amd.png" alt="" aria-hidden="true" width="100" height="24" decoding="async">
+            <span class="lockup__rule" aria-hidden="true"></span>
+            <img src="images/logo-mti.png" alt="" aria-hidden="true" width="62" height="24" decoding="async">
+          </div>
+          <p class="mono signoff__partner">Партнерський матеріал</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ⌘K: Зміст спецпроєкту -->
+<dialog class="palette" id="palette" aria-label="Зміст спецпроєкту">
+  <div class="palette__box">
+    <div class="palette__search">
+      <span class="palette__icon" aria-hidden="true"></span>
+      <input class="palette__input" type="search" placeholder="Куди перейти? Герой, питання, залізо…" aria-label="Пошук по змісту" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list">
+      <kbd class="kbd mono">esc</kbd>
+    </div>
+    <div class="palette__list" id="palette-list" role="listbox" aria-label="Розділи та питання">
+      <div role="group" aria-labelledby="pg-sections" class="palette__section">
+        <div class="palette__group mono" id="pg-sections" aria-hidden="true">Розділи</div>
+        <div role="option" id="pal-opt-0" aria-selected="false" data-target="#cover"><span>Обкладинка</span><span class="mono">01</span></div>
+        <div role="option" id="pal-opt-1" aria-selected="false" data-target="#frame"><span>Експеримент</span><span class="mono">02</span></div>
+        <div role="option" id="pal-opt-2" aria-selected="false" data-target="#specs-band"><span>Ключові показники</span><span class="mono">03</span></div>
+        <div role="option" id="pal-opt-3" aria-selected="false" data-target="#hardware"><span>Залізо: процесор, NPU, памʼять, дисплей</span><span class="mono">04</span></div>
+        <div role="option" id="pal-opt-4" aria-selected="false" data-target="#signoff"><span>Де придбати</span><span class="mono">MTI</span></div>
+      </div>
+
+      <div role="group" aria-labelledby="pg-heroes" class="palette__section">
+        <div class="palette__group mono" id="pg-heroes" aria-hidden="true">Герої</div>
+        <div role="option" id="pal-opt-5" aria-selected="false" data-target="#heroes" data-hero-jump="vadym"><span>Вадим Лазарук <em>· фотограф</em></span><span class="mono">01</span></div>
+        <div role="option" id="pal-opt-6" aria-selected="false" data-target="#heroes" data-hero-jump="oksana"><span>Оксана Борисюк <em>· MODUS X</em></span><span class="mono">02</span></div>
+        <div role="option" id="pal-opt-7" aria-selected="false" data-target="#heroes" data-hero-jump="serhiy"><span>Сергій Колесниченко <em>· COO uCloud</em></span><span class="mono">03</span></div>
+      </div>
+
+      <div role="group" aria-labelledby="pg-vadym" class="palette__section">
+        <div class="palette__group mono" id="pg-vadym" aria-hidden="true">Питання · Вадим Лазарук</div>
+        <div role="option" id="pal-opt-8" aria-selected="false" data-target="#vadym-q1" data-hero-jump="vadym" data-q-target="vadym-q1"><span class="palette__q">Яку одну технологію ви точно взяли б із собою в нову професійну реальність?</span><span class="mono">01</span></div>
+        <div role="option" id="pal-opt-9" aria-selected="false" data-target="#vadym-q2" data-hero-jump="vadym" data-q-target="vadym-q2"><span class="palette__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span><span class="mono">02</span></div>
+        <div role="option" id="pal-opt-10" aria-selected="false" data-target="#vadym-q3" data-hero-jump="vadym" data-q-target="vadym-q3"><span class="palette__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span><span class="mono">03</span></div>
+      </div>
+
+      <div role="group" aria-labelledby="pg-oksana" class="palette__section">
+        <div class="palette__group mono" id="pg-oksana" aria-hidden="true">Питання · Оксана Борисюк</div>
+        <div role="option" id="pal-opt-11" aria-selected="false" data-target="#oksana-q1" data-hero-jump="oksana" data-q-target="oksana-q1"><span class="palette__q">Яку одну технологію ви точно взяли б із собою в нову професійну реальність?</span><span class="mono">01</span></div>
+        <div role="option" id="pal-opt-12" aria-selected="false" data-target="#oksana-q2" data-hero-jump="oksana" data-q-target="oksana-q2"><span class="palette__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span><span class="mono">02</span></div>
+        <div role="option" id="pal-opt-13" aria-selected="false" data-target="#oksana-q3" data-hero-jump="oksana" data-q-target="oksana-q3"><span class="palette__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span><span class="mono">03</span></div>
+        <div role="option" id="pal-opt-14" aria-selected="false" data-target="#oksana-q4" data-hero-jump="oksana" data-q-target="oksana-q4"><span class="palette__q">Що ви відновлювали б насамперед, якби втратили звичні інструменти, процеси та інфраструктуру?</span><span class="mono">04</span></div>
+        <div role="option" id="pal-opt-15" aria-selected="false" data-target="#oksana-q5" data-hero-jump="oksana" data-q-target="oksana-q5"><span class="palette__q">Професійна деформація чи нова точка відліку?</span><span class="mono">05</span></div>
+      </div>
+
+      <div role="group" aria-labelledby="pg-serhiy" class="palette__section">
+        <div class="palette__group mono" id="pg-serhiy" aria-hidden="true">Питання · Сергій Колесниченко</div>
+        <div role="option" id="pal-opt-16" aria-selected="false" data-target="#serhiy-q1" data-hero-jump="serhiy" data-q-target="serhiy-q1"><span class="palette__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span><span class="mono">01</span></div>
+        <div role="option" id="pal-opt-17" aria-selected="false" data-target="#serhiy-q2" data-hero-jump="serhiy" data-q-target="serhiy-q2"><span class="palette__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span><span class="mono">02</span></div>
+      </div>
+    </div>
+    <p class="palette__foot mono"><span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> вибір</span><span><kbd class="kbd">↵</kbd> перейти</span></p>
+  </div>
+</dialog>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
