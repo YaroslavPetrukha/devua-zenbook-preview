@@ -140,6 +140,46 @@
       color: var(--text);
       font-weight: 500;
     }
+    .motion-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 20px;
+      background: #18130F;
+      border-bottom: 1px solid rgba(224, 104, 36, 0.45);
+      font-size: 12px;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .motion-banner.is-visible {
+      display: flex;
+    }
+    .motion-banner__text {
+      line-height: 1.4;
+    }
+    .motion-banner__btn {
+      appearance: none;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #080707;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease;
+    }
+    .motion-banner__btn:hover {
+      opacity: 0.9;
+    }
+    .motion-banner.is-forced .motion-banner__btn {
+      background: transparent;
+      color: var(--text);
+      border-color: rgba(242, 238, 231, 0.35);
+    }
     .stage {
       flex: 1;
       display: flex;
@@ -170,6 +210,7 @@
     .tab .label-short { display: none; }
     @media (max-width: 860px) {
       .brand, .vp-btn, .meta-strip { display: none; }
+      .motion-banner { padding: 8px 12px; gap: 10px; flex-wrap: wrap; }
       .topbar { padding: 6px 8px; gap: 6px; height: auto; min-height: 48px; }
       .tabs { flex: 1; min-width: 0; gap: 4px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .tab { padding: 8px 6px; font-size: 11px; gap: 4px; white-space: nowrap; justify-content: center; overflow: hidden; text-overflow: ellipsis; }
@@ -203,30 +244,34 @@
       <div class="controls">
         <button class="vp-btn" type="button" data-vp="desktop" aria-pressed="true">Desktop</button>
         <button class="vp-btn" type="button" data-vp="mobile" aria-pressed="false">390 px</button>
-        <a class="open-link" id="open-direct" href="./v1/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити окремо"><span class="open-link__txt">Відкрити окремо </span>↗</a>
+        <a class="open-link" id="open-direct" href="./v1/?v=win2" target="_blank" rel="noopener noreferrer" aria-label="Відкрити окремо"><span class="open-link__txt">Відкрити окремо </span>↗</a>
       </div>
     </header>
     <div class="meta-strip">
       <span id="variant-desc"><strong>Варіант A · Тиха сцена:</strong> гумовий широкоекранний холст (94vw), інерційний скрол, магнітний курсор, 3D-розгортання обкладинки, стек-картки інтерв’ю, одометри й 3D-нахил ноутбука.</span>
       <span>Усі 3&nbsp;герої активні · <span id="hub-kbd">⌘K</span> навігація · чиста статика до 2,8&nbsp;МБ</span>
     </div>
+    <div class="motion-banner" id="motion-banner" hidden role="status">
+      <span class="motion-banner__text" id="motion-banner-text">У системі вимкнено «Ефекти анімації» — браузер приховав анімації (prefers-reduced-motion).</span>
+      <button class="motion-banner__btn" type="button" data-motion-toggle>Увімкнути анімації в прев’ю</button>
+    </div>
     <main class="stage" id="stage">
-      <iframe id="frame" src="./v1/" title="Прев’ю варіанта спецпроєкту"></iframe>
+      <iframe id="frame" src="./v1/?v=win2" title="Прев’ю варіанта спецпроєкту"></iframe>
     </main>
   </div>
   <script>
     (function () {
       var variants = {
         a: {
-          url: './v1/',
+          url: './v1/?v=win2',
           desc: '<strong>Варіант A · Тиха сцена:</strong> гумовий широкоекранний холст (94vw), інерційний скрол, магнітний курсор, 3D-розгортання обкладинки, стек-картки інтерв’ю, одометри й 3D-нахил ноутбука.'
         },
         b: {
-          url: './v3/',
+          url: './v3/?v=win2',
           desc: '<strong>Варіант B · Швейцарська сітка:</strong> гумова архітектурна сітка (94vw), 0px-курсор, живий scroll-морф теми (темний ↔ теплий беж), запінений горизонтальний скрол «Заліза», плаваючі прев’ю героїв.'
         },
         c: {
-          url: './v4/',
+          url: './v4/?v=win2',
           desc: '<strong>Варіант C · Кіногалерея:</strong> широкоформатна кіносцена (94vw), фізика нахилу від швидкості скролу (velocity skew), оптичний курсор, рідка wipe-маска портретів, двонаправлений кінетичний рядок.'
         }
       };
@@ -236,17 +281,59 @@
       var stage = document.getElementById('stage');
       var tabs = document.querySelectorAll('.tab');
       var vps = document.querySelectorAll('.vp-btn');
+      var motionBanner = document.getElementById('motion-banner');
+      var motionText = document.getElementById('motion-banner-text');
+      var motionBtn = document.querySelector('[data-motion-toggle]');
+      var reduceMQ = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      var currentKey = 'a';
+      var motionOn = /(?:^|[?&])motion=1(?:&|$)/.test(location.search);
+
+      function buildUrl(baseUrl) {
+        return motionOn ? (baseUrl + '&motion=1') : baseUrl;
+      }
+
+      function syncMotionBanner() {
+        if (!motionBanner || !motionText || !motionBtn) return;
+        var sysReduce = !!(reduceMQ && reduceMQ.matches);
+        var show = sysReduce || motionOn;
+        motionBanner.hidden = !show;
+        motionBanner.classList.toggle('is-visible', show);
+        motionBanner.classList.toggle('is-forced', motionOn);
+        if (motionOn) {
+          motionText.textContent = 'Анімації увімкнено в прев’ю · У Windows: Параметри → Спеціальні можливості → Візуальні ефекти → Ефекти анімації';
+          motionBtn.textContent = 'Як у системі';
+        } else {
+          motionText.textContent = 'У системі вимкнено «Ефекти анімації» — браузер приховав анімації (prefers-reduced-motion).';
+          motionBtn.textContent = 'Увімкнути анімації в прев’ю';
+        }
+      }
 
       function pick(key) {
-        var v = variants[key] || variants.a;
-        frame.src = v.url;
-        openLink.href = v.url;
+        var k = variants[key] ? key : 'a';
+        currentKey = k;
+        var v = variants[k];
+        var nextUrl = buildUrl(v.url);
+        frame.src = nextUrl;
+        openLink.href = nextUrl;
         desc.innerHTML = v.desc;
         tabs.forEach(function (t) {
-          t.setAttribute('aria-selected', t.getAttribute('data-v') === key ? 'true' : 'false');
+          t.setAttribute('aria-selected', t.getAttribute('data-v') === k ? 'true' : 'false');
         });
-        if (history.replaceState) history.replaceState(null, '', '#' + key);
+        if (history.replaceState) history.replaceState(null, '', '#' + k);
       }
+
+      if (motionBtn) {
+        motionBtn.addEventListener('click', function () {
+          motionOn = !motionOn;
+          syncMotionBanner();
+          pick(currentKey);
+        });
+      }
+      if (reduceMQ) {
+        if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', syncMotionBanner);
+        else if (reduceMQ.addListener) reduceMQ.addListener(syncMotionBanner);
+      }
+      syncMotionBanner();
 
       tabs.forEach(function (t) {
         t.addEventListener('click', function () { pick(t.getAttribute('data-v')); });
@@ -281,6 +368,7 @@
 
       var hash = (location.hash || '').replace('#', '').toLowerCase();
       if (variants[hash]) pick(hash);
+      else if (motionOn) pick('a');
     })();
   </script>
 </body>

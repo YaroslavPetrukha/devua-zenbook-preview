@@ -1572,7 +1572,7 @@ html:not(.js) .bstat__cap {
   object-fit: cover;
 }
 
-@media (min-width: 1024px) and (min-height: 700px) {
+@media (min-width: 1024px) and (min-height: 460px) {
   .js .hw {
     padding-top: 0;
     scroll-margin-top: 0;
@@ -1741,7 +1741,51 @@ html:not(.js) .bstat__cap {
   }
 }
 
-@media (max-width: 1023px), (max-height: 699px) {
+@media (min-width: 1024px) and (min-height: 460px) and (max-height: 699px) {
+  .js .spec-sticky {
+    padding-top: calc(var(--header-h) + 8px);
+    padding-bottom: 10px;
+  }
+
+  .js .hw__rule {
+    margin-bottom: 6px;
+  }
+
+  .js .hw__head {
+    margin-bottom: 8px;
+  }
+
+  .js .hw__title {
+    font-size: clamp(1rem, 2.5svh, 1.35rem);
+    line-height: 1.15;
+  }
+
+  .js .hw__intro {
+    font-size: 0.8125rem;
+    line-height: 1.32;
+  }
+
+  .js .spec-ruler {
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+
+  .js .spec-ruler__stop {
+    min-height: 28px;
+    font-size: 0.75rem;
+  }
+
+  .js .spec-slide__photo {
+    width: min(100%, calc(max(165px, calc(100svh - 230px)) * 1.5));
+  }
+
+  .js .spec-slide__body {
+    font-size: 0.875rem;
+    line-height: 1.42;
+  }
+}
+
+@media (max-width: 1023px), (max-height: 459px) {
   .spec-slide__grid {
     row-gap: 18px;
   }
@@ -2344,7 +2388,7 @@ html:not(.js) .bstat__cap {
   }
 }
 
-@media (any-hover: none) {
+@media (hover: none) {
   .palette__foot {
     display: none;
   }
@@ -2352,93 +2396,95 @@ html:not(.js) .bstat__cap {
 
 /* ---------- Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  html:not(.motion-on) *,
+  html:not(.motion-on) *::before,
+  html:not(.motion-on) *::after {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
   }
 
-  .cursor-dot,
-  .cursor-ring,
-  .cursor-tag,
-  .roster-preview {
+  html:not(.motion-on) .cursor-dot,
+  html:not(.motion-on) .cursor-ring,
+  html:not(.motion-on) .cursor-tag,
+  html:not(.motion-on) .roster-preview {
     display: none !important;
   }
 
-  .has-custom-cursor,
-  .has-custom-cursor * {
+  html:not(.motion-on) .has-custom-cursor,
+  html:not(.motion-on) .has-custom-cursor * {
     cursor: auto !important;
   }
 
-  .js .reveal {
+  html.js:not(.motion-on) .reveal {
     opacity: 1;
     transform: none;
   }
 
-  .js .line-mask__in,
-  .js .kw__in {
+  html.js:not(.motion-on) .line-mask__in,
+  html.js:not(.motion-on) .kw__in {
     transform: none;
   }
 
-  .js .curtain-reveal > img,
-  .js .curtain-reveal.is-in > img {
+  html.js:not(.motion-on) .curtain-reveal > img,
+  html.js:not(.motion-on) .curtain-reveal.is-in > img {
     transform: none;
     opacity: 1;
   }
 
-  .js .curtain-reveal > img.hero__gallery-img:not(.is-active) {
+  html.js:not(.motion-on) .curtain-reveal > img.hero__gallery-img:not(.is-active) {
     opacity: 0;
   }
 
-  .js .rule-draw {
+  html.js:not(.motion-on) .rule-draw {
     transform: none;
   }
 
-  .js .bstat__val {
+  html.js:not(.motion-on) .bstat__val {
     opacity: 1;
     transform: none;
   }
 
-  .js .bstat + .bstat::before {
+  html.js:not(.motion-on) .bstat + .bstat::before {
     transform: none;
   }
 
-  .beige-band {
+  html:not(.motion-on) .beige-band {
     background: var(--beige-bg);
     color: var(--beige-ink);
     border-color: var(--beige-line);
   }
 
-  .bstat + .bstat::before {
+  html:not(.motion-on) .bstat + .bstat::before {
     background: var(--beige-line);
   }
 
-  .bstat__num {
+  html:not(.motion-on) .bstat__num {
     color: var(--beige-ink);
   }
 
-  .bstat__unit {
+  html:not(.motion-on) .bstat__unit {
     color: var(--beige-accent);
   }
 
-  .bstat__pre,
-  .bstat__cap {
+  html:not(.motion-on) .bstat__pre,
+  html:not(.motion-on) .bstat__cap {
     color: var(--beige-muted);
   }
 
-  .js .hw {
+  html.js:not(.motion-on) .hw {
     padding-top: clamp(56px, 7vw, 96px);
   }
 
-  .js .hw__head {
+  html.js:not(.motion-on) .hw__head {
     margin-bottom: clamp(28px, 4vw, 48px);
   }
 
-  .js .spec-stage {
+  html.js:not(.motion-on) .spec-stage {
     height: auto;
   }
 
-  .js .spec-sticky {
+  html.js:not(.motion-on) .spec-sticky {
     position: static;
     height: auto;
     overflow: visible;
@@ -2446,21 +2492,21 @@ html:not(.js) .bstat__cap {
     padding-bottom: 0;
   }
 
-  .js .spec-ruler {
+  html.js:not(.motion-on) .spec-ruler {
     display: none;
   }
 
-  .js .spec-viewport {
+  html.js:not(.motion-on) .spec-viewport {
     display: block;
     overflow: visible;
   }
 
-  .js .spec-track {
+  html.js:not(.motion-on) .spec-track {
     display: block;
     transform: none !important;
   }
 
-  .js .spec-slide {
+  html.js:not(.motion-on) .spec-slide {
     width: auto;
     min-width: 0;
     flex: none;
@@ -2468,16 +2514,16 @@ html:not(.js) .bstat__cap {
     border-top: 1px solid var(--live-line);
   }
 
-  .js .spec-slide__photo {
+  html.js:not(.motion-on) .spec-slide__photo {
     width: 100%;
     justify-self: stretch;
   }
 
-  .js .spec-slide:last-child {
+  html.js:not(.motion-on) .spec-slide:last-child {
     border-bottom: 1px solid var(--live-line);
   }
 
-  .js .ledger__body {
+  html.js:not(.motion-on) .ledger__body {
     opacity: 1;
     transform: none;
   }

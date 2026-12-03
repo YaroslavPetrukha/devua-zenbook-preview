@@ -6,9 +6,11 @@
   var doc = document.documentElement;
   doc.classList.add('js');
 
+  var forceMotion = doc.classList.contains('motion-on') || /(?:^|[?&])motion=1(?:&|$)/.test(window.location.search);
+  if (forceMotion) doc.classList.add('motion-on');
   var reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   var desktopQuery = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (min-width: 960px)');
-  var reduce = reduceQuery.matches;
+  var reduce = !forceMotion && reduceQuery.matches;
   var desktopEnhanced = desktopQuery.matches && !reduce;
   var hasIO = 'IntersectionObserver' in window;
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -410,6 +412,7 @@
     if (desktopEnhanced) {
       currentScrollY = window.scrollY;
       targetScrollY = dest;
+      lastProgrammaticY = Math.round(currentScrollY);
       isInertialScrolling = true;
       startPhysicsLoop();
     } else {
@@ -539,7 +542,7 @@
   };
 
   var syncDesktopEffects = function () {
-    reduce = reduceQuery.matches;
+    reduce = !forceMotion && reduceQuery.matches;
     desktopEnhanced = desktopQuery.matches && !reduce;
 
     if (desktopEnhanced) {

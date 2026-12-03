@@ -575,7 +575,28 @@ html.js .line.is-in .line__in {
   animation: tungsten-breathe 8s ease-in-out infinite;
 }
 
-@media (max-height: 680px) and (min-width: 960px) {
+.cover__aura.is-paused {
+  animation-play-state: paused;
+}
+
+@media (min-width: 960px) and (max-height: 720px) and (min-height: 441px) {
+  .cover__stage {
+    padding-top: calc(var(--bar-h) + 8px);
+    padding-bottom: 10px;
+    gap: 10px;
+  }
+
+  .cover__title {
+    font-size: clamp(1.35rem, 3.8svh, 2.35rem);
+    line-height: 1.12;
+  }
+
+  .cover__img-wrap {
+    width: min(84vw, 960px, max(240px, calc((100svh - var(--bar-h) - 130px) * 1.5)));
+  }
+}
+
+@media (max-height: 440px) and (min-width: 960px) {
   html.js .cover__track {
     min-height: 0 !important;
   }
@@ -595,8 +616,6 @@ html.js .line.is-in .line__in {
   html.js .cover__img-wrap::after {
     display: none;
   }
-}
-  animation-play-state: paused;
 }
 
 @keyframes tungsten-breathe {
@@ -1813,7 +1832,7 @@ html.js .numeral:nth-child(4) { transition-delay: 0.24s; }
   color: var(--text-2);
 }
 
-@media (any-hover: none) {
+@media (hover: none) {
   .palette__foot {
     display: none;
   }
@@ -2148,83 +2167,83 @@ html:not(.js) .hero[hidden] {
 
 /* ---------- Reduced Motion (G05 mandatory path) */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not(.motion-on) {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
+  html:not(.motion-on) *,
+  html:not(.motion-on) *::before,
+  html:not(.motion-on) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition: none !important;
     transition-delay: 0s !important;
   }
 
-  .cursor {
+  html:not(.motion-on) .cursor {
     display: none !important;
   }
 
-  html.has-cursor,
-  html.has-cursor *,
-  body.has-cursor,
-  body.has-cursor * {
+  html:not(.motion-on).has-cursor,
+  html:not(.motion-on).has-cursor *,
+  html:not(.motion-on) body.has-cursor,
+  html:not(.motion-on) body.has-cursor * {
     cursor: auto !important;
   }
 
-  html.js .cover__track {
+  html.js:not(.motion-on) .cover__track {
     min-height: 0 !important;
   }
 
-  html.js .cover__stage {
+  html.js:not(.motion-on) .cover__stage {
     position: static !important;
     height: auto !important;
     min-height: 100svh !important;
   }
 
-  html.js .cover__img-wrap,
-  html.js .cover__title,
-  html.js .line--dim,
-  html.js .stage-inspect__frame {
+  html.js:not(.motion-on) .cover__img-wrap,
+  html.js:not(.motion-on) .cover__title,
+  html.js:not(.motion-on) .line--dim,
+  html.js:not(.motion-on) .stage-inspect__frame {
     transform: none !important;
     opacity: 1 !important;
   }
 
-  html.js .cover__img-wrap::after,
-  .stage-inspect__frame::after {
+  html.js:not(.motion-on) .cover__img-wrap::after,
+  html:not(.motion-on) .stage-inspect__frame::after {
     display: none !important;
   }
 
-  html.js .line__in,
-  html.js .reveal,
-  html.js .numeral.reveal,
-  html.js .deck:not(.is-open) .qa-more .qa {
+  html.js:not(.motion-on) .line__in,
+  html.js:not(.motion-on) .reveal,
+  html.js:not(.motion-on) .numeral.reveal,
+  html.js:not(.motion-on) .deck:not(.is-open) .qa-more .qa {
     opacity: 1 !important;
     transform: none !important;
   }
 
-  html.js .deck.is-open.is-stacked .qa {
+  html.js:not(.motion-on) .deck.is-open.is-stacked .qa {
     position: static !important;
     transform: none !important;
     opacity: 1 !important;
   }
 
-  html.js .deck.is-open.is-stacked .qa > * {
+  html.js:not(.motion-on) .deck.is-open.is-stacked .qa > * {
     opacity: 1 !important;
   }
 
-  html.js .frame__lead .w {
+  html.js:not(.motion-on) .frame__lead .w {
     color: var(--text) !important;
     transform: none !important;
   }
 
-  .cover__aura {
+  html:not(.motion-on) .cover__aura {
     animation: none;
     opacity: 0.85;
     scale: 1;
   }
 
-  .hotspot__dot::after {
+  html:not(.motion-on) .hotspot__dot::after {
     animation: none;
     opacity: 0.45;
   }

@@ -2425,7 +2425,7 @@ html:not(.js) .lightbox {
   }
 }
 
-@media (any-hover: none) {
+@media (hover: none) {
   .palette__foot {
     display: none;
   }
@@ -2545,7 +2545,7 @@ html:not(.js) .lightbox {
   }
 }
 
-@media (any-hover: none) and (any-pointer: coarse) {
+@media (hover: none) and (pointer: coarse) {
   .lens-cursor {
     display: none !important;
   }
@@ -2558,55 +2558,57 @@ html:not(.js) .lightbox {
 
 /* ---------- Reduced Motion (G05) */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  html:not(.motion-on) *,
+  html:not(.motion-on) *::before,
+  html:not(.motion-on) *::after {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
   }
 
-  .js .reveal,
-  .js .qa-item__inner > *,
-  .js .hw-metric__val {
+  html.js:not(.motion-on) .reveal,
+  html.js:not(.motion-on) .qa-item__inner > *,
+  html.js:not(.motion-on) .hw-metric__val {
     opacity: 1;
     transform: none;
   }
 
-  .js .cover__photo,
-  .js .cover__photo img,
-  .js .cover__title,
-  .js .roster,
-  .js .intro__hook,
-  .js .hero__stage,
-  .js .hero__frame,
-  .js .hero__frame img,
-  .js .signoff__photo,
-  .js .filmstrip__card,
-  .js .hw-triptych__btn img,
-  .js .cover__title .line__in,
-  .js .hw__title .line__in,
-  .js .hero__stage.is-wiping {
+  html.js:not(.motion-on) .cover__photo,
+  html.js:not(.motion-on) .cover__photo img,
+  html.js:not(.motion-on) .cover__title,
+  html.js:not(.motion-on) .roster,
+  html.js:not(.motion-on) .intro__hook,
+  html.js:not(.motion-on) .hero__stage,
+  html.js:not(.motion-on) .hero__frame,
+  html.js:not(.motion-on) .hero__frame img,
+  html.js:not(.motion-on) .signoff__photo,
+  html.js:not(.motion-on) .filmstrip__card,
+  html.js:not(.motion-on) .hw-triptych__btn img,
+  html.js:not(.motion-on) .cover__title .line__in,
+  html.js:not(.motion-on) .hw__title .line__in,
+  html.js:not(.motion-on) .hero__stage.is-wiping {
     clip-path: none !important;
     transform: none !important;
     animation: none !important;
   }
 
-  .js .hero__frame {
+  html.js:not(.motion-on) .hero__frame {
     opacity: 0 !important;
   }
 
-  .js .hero__frame.is-active {
+  html.js:not(.motion-on) .hero__frame.is-active {
     opacity: 1 !important;
   }
 
-  .signoff__plate::before {
+  html:not(.motion-on) .signoff__plate::before {
     transform: scaleY(1);
   }
 
-  .marquee__dup {
+  html:not(.motion-on) .marquee__dup {
     display: none;
   }
 
-  .marquee__track {
+  html:not(.motion-on) .marquee__track {
     width: 100%;
     max-width: var(--wrap);
     margin-inline: auto;
@@ -2614,13 +2616,13 @@ html:not(.js) .lightbox {
     transform: none !important;
   }
 
-  .marquee__line {
+  html:not(.motion-on) .marquee__line {
     flex-wrap: wrap;
     white-space: normal;
     row-gap: 6px;
   }
 
-  .lens-cursor {
+  html:not(.motion-on) .lens-cursor {
     display: none !important;
   }
 }

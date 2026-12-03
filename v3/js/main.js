@@ -2,11 +2,13 @@
   'use strict';
 
   var doc = document.documentElement;
+  var forceMotion = doc.classList.contains('motion-on') || /(?:^|[?&])motion=1(?:&|$)/.test(window.location.search);
+  if (forceMotion) doc.classList.add('motion-on');
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var reduce = reduceMQ.matches;
+  var reduce = !forceMotion && reduceMQ.matches;
   var desktopFineMQ = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (min-width: 960px)');
   var themeMorphMQ = window.matchMedia('(min-width: 960px)');
-  var hwDesktop = window.matchMedia('(min-width: 1024px) and (min-height: 700px)');
+  var hwDesktop = window.matchMedia('(min-width: 1024px) and (min-height: 460px)');
   var isDesktopFine = function () { return !reduce && desktopFineMQ.matches; };
   var hasIO = 'IntersectionObserver' in window;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -1090,7 +1092,7 @@
 
   if (typeof reduceMQ.addEventListener === 'function') {
     reduceMQ.addEventListener('change', function (e) {
-      reduce = e.matches;
+      reduce = !forceMotion && e.matches;
       if (reduce) {
         doc.classList.remove('has-custom-cursor');
         inertiaLastTime = 0;

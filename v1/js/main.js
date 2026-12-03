@@ -3,8 +3,10 @@
   'use strict';
 
   var doc = document.documentElement;
+  var forceMotion = doc.classList.contains('motion-on') || /(?:^|[?&])motion=1(?:&|$)/.test(window.location.search);
+  if (forceMotion) doc.classList.add('motion-on');
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var reduce = reduceMQ.matches;
+  var reduce = !forceMotion && reduceMQ.matches;
   var phoneMQ = window.matchMedia('(max-width: 959px)');
   var deskMQ = window.matchMedia('(min-width: 960px)');
   var fineMQ = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
@@ -389,7 +391,7 @@
   var renderScrub = function (now) {
     scrubRaf = null;
     if (reduce || !coverImgWrap || !coverVisible) { scrubLastTime = 0; return; }
-    if (phoneMQ.matches || window.innerHeight < 681) {
+    if (phoneMQ.matches || window.innerHeight < 441) {
       scrubLastTime = 0;
       clearCoverTransforms();
       return;
@@ -512,13 +514,13 @@
   };
 
   var shouldStackDeck = function (deck, vh) {
-    if (reduce || phoneMQ.matches || !deck || (vh || window.innerHeight) < 760) return false;
+    if (reduce || phoneMQ.matches || !deck || (vh || window.innerHeight) < 540) return false;
     var cards = $$('.qa', deck);
     var maxH = 0;
     for (var i = 0; i < cards.length; i++) {
       if (cards[i].offsetHeight > maxH) maxH = cards[i].offsetHeight;
     }
-    return maxH <= (vh || window.innerHeight) - 130;
+    return maxH <= (vh || window.innerHeight) - 104;
   };
 
   /* ---------- Sticky-Stacking Q&A Cards Scroll Evaluator (READ before WRITE) */
@@ -705,7 +707,7 @@
       }
 
       var coverProg = null;
-      if (!reduce && coverVisible && !phoneMQ.matches && coverTrack) {
+      if (!reduce && coverVisible && !phoneMQ.matches && vh >= 441 && coverTrack) {
         var tr = coverTrack.getBoundingClientRect();
         var span = Math.max(1, coverTrack.offsetHeight - vh);
         coverProg = clamp(-tr.top / span, 0, 1);
@@ -742,7 +744,7 @@
       if (coverProg !== null) {
         scrubTarget = coverProg;
         kickScrub();
-      } else if (phoneMQ.matches) {
+      } else if (phoneMQ.matches || vh < 441) {
         clearCoverTransforms();
       }
 
@@ -1698,7 +1700,7 @@
 
   if (typeof reduceMQ.addEventListener === 'function') {
     reduceMQ.addEventListener('change', function (e) {
-      reduce = e.matches;
+      reduce = !forceMotion && e.matches;
       if (reduce) {
         cancelSmoothScroll();
         hideCursor();
