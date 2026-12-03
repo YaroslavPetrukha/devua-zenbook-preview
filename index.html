@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080707'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='none' stroke='%23E06824' stroke-width='2.5'/%3E%3C/svg%3E">
   <title>dev.ua × ASUS Zenbook S 16 × AMD Ryzen AI — 3 концепції на погодження</title>
   <style>
@@ -20,6 +21,9 @@
       font-display: swap;
     }
     :root {
+      color-scheme: dark;
+      scrollbar-color: rgba(242, 238, 231, 0.24) #080707;
+      scrollbar-width: thin;
       --bg: #080707;
       --bar: #11100E;
       --text: #F2EEE7;
@@ -33,13 +37,14 @@
       height: 100%;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
       font-variant-numeric: lining-nums tabular-nums;
       overflow: hidden;
     }
     .shell {
       display: flex;
       flex-direction: column;
+      height: 100vh;
       height: 100dvh;
     }
     .topbar {
@@ -203,7 +208,7 @@
     </header>
     <div class="meta-strip">
       <span id="variant-desc"><strong>Варіант A · Тиха сцена:</strong> гумовий широкоекранний холст (94vw), інерційний скрол, магнітний курсор, 3D-розгортання обкладинки, стек-картки інтерв’ю, одометри й 3D-нахил ноутбука.</span>
-      <span>Усі 3&nbsp;герої активні · ⌘K навігація · чиста статика до 2,8&nbsp;МБ</span>
+      <span>Усі 3&nbsp;герої активні · <span id="hub-kbd">⌘K</span> навігація · чиста статика до 2,8&nbsp;МБ</span>
     </div>
     <main class="stage" id="stage">
       <iframe id="frame" src="./v1/" title="Прев’ю варіанта спецпроєкту"></iframe>
@@ -218,7 +223,7 @@
         },
         b: {
           url: './v3/',
-          desc: '<strong>Варіант B · Швейцарська сітка:</strong> гумова архітектурна сітка (94vw), 0px-курсор, живий scroll-морф теми (темний ⇄ теплий беж), запінений горизонтальний скрол «Заліза», плаваючі прев’ю героїв.'
+          desc: '<strong>Варіант B · Швейцарська сітка:</strong> гумова архітектурна сітка (94vw), 0px-курсор, живий scroll-морф теми (темний ↔ теплий беж), запінений горизонтальний скрол «Заліза», плаваючі прев’ю героїв.'
         },
         c: {
           url: './v4/',
@@ -254,6 +259,24 @@
             x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
           });
         });
+      });
+
+      var hPlat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+      var hubKbd = document.getElementById('hub-kbd');
+      if (hubKbd && !/Mac|iPhone|iPad|iPod/i.test(hPlat)) {
+        hubKbd.textContent = 'Ctrl K';
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && (e.code === 'KeyK' || e.key === 'k' || e.key === 'K' || e.key === 'л' || e.key === 'Л')) {
+          e.preventDefault();
+          try {
+            var docIn = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+            var btn = docIn && docIn.querySelector('[data-palette-open]');
+            if (btn) btn.click();
+            else if (frame.contentWindow) frame.contentWindow.focus();
+          } catch (err) {}
+        }
       });
 
       var hash = (location.hash || '').replace('#', '').toLowerCase();

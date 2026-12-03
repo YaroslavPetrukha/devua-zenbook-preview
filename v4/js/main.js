@@ -7,7 +7,7 @@
   doc.classList.add('js');
 
   var reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var desktopQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 960px)');
+  var desktopQuery = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (min-width: 960px)');
   var reduce = reduceQuery.matches;
   var desktopEnhanced = desktopQuery.matches && !reduce;
   var hasIO = 'IntersectionObserver' in window;
@@ -24,9 +24,10 @@
   };
 
   /* ---------- Shortcut hint (⌘K on Apple, Ctrl K elsewhere) */
-  if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
-    $$('.bar__index .bar__kbd').forEach(function (kbd) {
-      kbd.textContent = 'Ctrl K';
+  var cPlat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+  if (!/Mac|iPhone|iPad|iPod/i.test(cPlat)) {
+    $$('.bar__index .bar__kbd, .palette__foot span:last-child').forEach(function (kbd) {
+      kbd.textContent = kbd.textContent.replace(/⌘K/g, 'Ctrl K');
     });
   }
 
@@ -180,11 +181,17 @@
   var currentScrollY = window.scrollY;
   var lastScrollY = window.scrollY;
   var lastProgrammaticY = Math.round(window.scrollY);
-  var programmaticUntil = 0;
   var scrollVelocity = 0;
   var currentSkewDeg = 0;
   var isInertialScrolling = false;
   var physicsRaf = 0;
+  var physicsLastTime = 0;
+  var skewEls = $$('.intro__hook, .hero__stage, .signoff__photo');
+  var applySkew = function (degStr) {
+    for (var i = 0; i < skewEls.length; i++) {
+      skewEls[i].style.setProperty('--v-skew', degStr);
+    }
+  };
 
   var updateCoverDepth = function (y) {
     if (!coverEl || reduce) return;
@@ -210,7 +217,7 @@
     }
   };
 
-  var stepMarquee = function () {
+  var stepMarquee = function (dt, frameScale) {
     if (!marqueeVisible || reduce || !marqueeTracks.length) return;
     marqueeTracks.forEach(function (item) {
       if (!item.halfW) {
@@ -218,7 +225,7 @@
         item.halfW = first ? first.getBoundingClientRect().width : 0;
       }
       if (!item.halfW) return;
-      var step = (-0.55 * item.dir) + (-scrollVelocity * 0.28 * item.dir);
+      var step = (-33 * dt * item.dir) + (-scrollVelocity * 0.28 * frameScale * item.dir);
       item.offset += step;
       while (item.offset <= -item.halfW) item.offset += item.halfW;
       while (item.offset > 0) item.offset -= item.halfW;
@@ -228,43 +235,45 @@
   };
 
   var syncCursorUnderPointer = function () {};
-  var physicsTick = function () {
+  var physicsTick = function (now) {
     physicsRaf = 0;
+    var dt = physicsLastTime ? Math.min(0.05, Math.max(0.001, (now - physicsLastTime) / 1000)) : 1 / 60;
+    var frameScale = Math.max(0.25, dt * 60);
+    physicsLastTime = now;
 
     if (isInertialScrolling && desktopEnhanced && !reduce) {
       var maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
       targetScrollY = clamp(0, maxScroll, targetScrollY);
       var diff = targetScrollY - currentScrollY;
-      currentScrollY += diff * 0.092;
+      currentScrollY += diff * (1 - Math.exp(-5.8 * dt));
       if (Math.abs(diff) < 0.45) {
         currentScrollY = targetScrollY;
         isInertialScrolling = false;
       }
       currentScrollY = clamp(0, maxScroll, currentScrollY);
       lastProgrammaticY = Math.round(currentScrollY);
-      programmaticUntil = performance.now() + 90;
       window.scrollTo(0, currentScrollY);
     }
 
     var nowY = window.scrollY;
-    var rawVel = nowY - lastScrollY;
+    var rawVel = (nowY - lastScrollY) / frameScale;
     lastScrollY = nowY;
-    scrollVelocity += (rawVel - scrollVelocity) * 0.16;
+    scrollVelocity += (rawVel - scrollVelocity) * (1 - Math.exp(-10.5 * dt));
     if (Math.abs(scrollVelocity) < 0.02 && Math.abs(rawVel) < 0.02) {
       scrollVelocity = 0;
     }
 
     var targetSkew = (desktopEnhanced && !reduce) ? clamp(-2.4, 2.4, scrollVelocity * 0.045) : 0;
-    currentSkewDeg += (targetSkew - currentSkewDeg) * 0.20;
+    currentSkewDeg += (targetSkew - currentSkewDeg) * (1 - Math.exp(-13.4 * dt));
     if (Math.abs(currentSkewDeg) < 0.005 && targetSkew === 0) {
       currentSkewDeg = 0;
     }
-    doc.style.setProperty('--v-skew', currentSkewDeg.toFixed(3) + 'deg');
+    applySkew(currentSkewDeg.toFixed(3) + 'deg');
 
     updateProgressBar(nowY);
     updateCoverDepth(nowY);
     syncLiquidPortraitWipe();
-    stepMarquee();
+    stepMarquee(dt, frameScale);
     syncCursorUnderPointer(nowY, false);
 
     var keepRunning = (isInertialScrolling && desktopEnhanced && !reduce)
@@ -274,6 +283,8 @@
 
     if (keepRunning) {
       physicsRaf = window.requestAnimationFrame(physicsTick);
+    } else {
+      physicsLastTime = 0;
     }
   };
 
@@ -333,9 +344,12 @@
   }, { passive: true });
 
   window.addEventListener('wheel', function (e) {
+    if ((palette && palette.open) || (lightbox && lightbox.open)) {
+      if (!e.target || !e.target.closest || !e.target.closest('.palette__list')) e.preventDefault();
+      return;
+    }
     if (!desktopEnhanced || reduce) return;
-    if (e.ctrlKey || (palette && palette.open) || (lightbox && lightbox.open)) return;
-    if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     if (canChildScrollY(e.target, e.deltaY)) return;
 
     e.preventDefault();
@@ -346,6 +360,7 @@
     if (!isInertialScrolling) {
       currentScrollY = window.scrollY;
       targetScrollY = window.scrollY;
+      lastProgrammaticY = Math.round(currentScrollY);
     }
     var maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
     targetScrollY = clamp(0, maxScroll, targetScrollY + dy);
@@ -355,7 +370,7 @@
 
   window.addEventListener('scroll', function () {
     var sy = window.scrollY;
-    if (isInertialScrolling && performance.now() <= programmaticUntil && Math.abs(sy - lastProgrammaticY) <= 4) {
+    if (isInertialScrolling && Math.abs(sy - lastProgrammaticY) <= 5) {
       return;
     }
     targetScrollY = sy;
@@ -460,20 +475,26 @@
     refreshCursorTarget(document.elementFromPoint(mx, my));
   };
 
-  var tickCursor = function () {
+  var cursorLastTime = 0;
+  var tickCursor = function (now) {
     cursorRaf = 0;
-    if (!desktopEnhanced || !cursorEl) return;
+    if (!desktopEnhanced || !cursorEl) { cursorLastTime = 0; return; }
     var modalOpen = (palette && palette.open) || (lightbox && lightbox.open);
     cursorEl.classList.toggle('is-hidden-modal', !!modalOpen);
 
-    rx += (mx - rx) * 0.18;
-    ry += (my - ry) * 0.18;
+    var dt = cursorLastTime ? Math.min(0.05, Math.max(0.001, (now - cursorLastTime) / 1000)) : 1 / 60;
+    cursorLastTime = now;
+    var alpha = 1 - Math.exp(-11.5 * dt);
+    rx += (mx - rx) * alpha;
+    ry += (my - ry) * alpha;
 
     cursorDot.style.transform = 'translate3d(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px,0)';
     cursorRing.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
 
     if (Math.hypot(mx - rx, my - ry) > 0.25) {
       cursorRaf = window.requestAnimationFrame(tickCursor);
+    } else {
+      cursorLastTime = 0;
     }
   };
 
@@ -490,6 +511,7 @@
 
     document.addEventListener('pointermove', function (e) {
       if (!desktopEnhanced || e.pointerType !== 'mouse') return;
+      document.body.classList.add('has-lens-cursor');
       mx = e.clientX;
       my = e.clientY;
       if (!cursorEl.classList.contains('is-visible')) {
@@ -506,8 +528,14 @@
     }, { passive: true });
 
     document.addEventListener('mouseleave', function () {
+      document.body.classList.remove('has-lens-cursor');
       if (cursorEl) cursorEl.classList.remove('is-visible');
     });
+
+    window.addEventListener('touchstart', function () {
+      document.body.classList.remove('has-lens-cursor');
+      if (cursorEl) cursorEl.classList.remove('is-visible');
+    }, { passive: true });
   };
 
   var syncDesktopEffects = function () {
@@ -516,14 +544,13 @@
 
     if (desktopEnhanced) {
       ensureLensCursor();
-      document.body.classList.add('has-lens-cursor');
     } else {
       document.body.classList.remove('has-lens-cursor');
       if (cursorEl) cursorEl.classList.remove('is-visible');
       isInertialScrolling = false;
       scrollVelocity = 0;
       currentSkewDeg = 0;
-      doc.style.setProperty('--v-skew', '0.000deg');
+      applySkew('0.000deg');
       $$('[data-magnetic]').forEach(function (el) {
         el.style.transform = '';
       });
@@ -931,8 +958,12 @@
       var hSkew = 0;
       var stripRafId = 0;
 
-      var tickFilmstrip = function () {
+      var stripLastTime = 0;
+      var tickFilmstrip = function (now) {
         stripRafId = 0;
+        var dt = stripLastTime ? Math.min(0.05, Math.max(0.001, (now - stripLastTime) / 1000)) : 1 / 60;
+        var frameScale = Math.max(0.25, dt * 60);
+        stripLastTime = now;
         var x = track.scrollLeft;
 
         if (manualTargetIdx !== null) {
@@ -954,19 +985,21 @@
           updateFilmstripUI(best);
         }
 
-        var dx = x - prevTrackLeft;
+        var dx = (x - prevTrackLeft) / frameScale;
         prevTrackLeft = x;
-        hVel += (dx - hVel) * 0.22;
+        hVel += (dx - hVel) * (1 - Math.exp(-14.5 * dt));
         if (Math.abs(hVel) < 0.03 && Math.abs(dx) < 0.03) hVel = 0;
 
         var targetHSkew = (desktopEnhanced && !reduce) ? clamp(-3.5, 3.5, -hVel * 0.09) : 0;
-        hSkew += (targetHSkew - hSkew) * 0.24;
+        hSkew += (targetHSkew - hSkew) * (1 - Math.exp(-16.0 * dt));
         if (Math.abs(hSkew) < 0.01 && targetHSkew === 0) hSkew = 0;
 
         track.style.setProperty('--strip-skew', hSkew.toFixed(3) + 'deg');
 
         if (Math.abs(hVel) > 0.03 || Math.abs(hSkew) > 0.01) {
           stripRafId = window.requestAnimationFrame(tickFilmstrip);
+        } else {
+          stripLastTime = 0;
         }
       };
 
@@ -1013,6 +1046,8 @@
           window.setTimeout(function () { suppressMediaClick = false; }, 120);
         }
       };
+
+      track.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
       track.addEventListener('pointerdown', function (e) {
         if (e.pointerType !== 'mouse' || e.button !== 0) return;
@@ -1062,6 +1097,7 @@
   var openLightbox = function (idx, triggerEl) {
     if (!lightbox) return;
     lbLastFocus = triggerEl || document.activeElement;
+    if (cursorEl) cursorEl.classList.add('is-hidden-modal');
     renderLightboxSlide(idx, false);
     if (typeof lightbox.showModal === 'function') {
       if (!lightbox.open) lightbox.showModal();
@@ -1079,6 +1115,7 @@
     if (!lightbox || !lightbox.open) return;
     if (typeof lightbox.close === 'function') lightbox.close();
     else lightbox.removeAttribute('open');
+    if (cursorEl) cursorEl.classList.remove('is-hidden-modal');
     if (lbLastFocus && typeof lbLastFocus.focus === 'function') {
       lbLastFocus.focus({ preventScroll: true });
     }
@@ -1153,6 +1190,7 @@
   var openPalette = function () {
     if (!palette || palette.open) return;
     palLastFocus = document.activeElement;
+    if (cursorEl) cursorEl.classList.add('is-hidden-modal');
     if (typeof palette.showModal === 'function') palette.showModal();
     else palette.setAttribute('open', '');
     if (palInput) {
@@ -1168,11 +1206,14 @@
   var closePalette = function () {
     if (!palette || !palette.open) return;
     if (typeof palette.close === 'function') palette.close();
-    else palette.removeAttribute('open');
-    if (palLastFocus && typeof palLastFocus.focus === 'function') {
-      palLastFocus.focus({ preventScroll: true });
+    else {
+      palette.removeAttribute('open');
+      if (cursorEl) cursorEl.classList.remove('is-hidden-modal');
+      if (palLastFocus && typeof palLastFocus.focus === 'function') {
+        palLastFocus.focus({ preventScroll: true });
+      }
+      palLastFocus = null;
     }
-    palLastFocus = null;
   };
 
   var choosePalOption = function (opt) {
@@ -1221,7 +1262,7 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K' || e.key === 'л' || e.key === 'Л')) {
+    if ((e.metaKey || e.ctrlKey) && (e.code === 'KeyK' || e.key === 'k' || e.key === 'K' || e.key === 'л' || e.key === 'Л')) {
       e.preventDefault();
       if (palette && palette.open) closePalette();
       else openPalette();
@@ -1229,6 +1270,17 @@
   });
 
   if (palette) {
+    palette.addEventListener('cancel', function (e) {
+      e.preventDefault();
+      closePalette();
+    });
+    palette.addEventListener('close', function () {
+      if (cursorEl) cursorEl.classList.remove('is-hidden-modal');
+      if (palLastFocus && typeof palLastFocus.focus === 'function') {
+        palLastFocus.focus({ preventScroll: true });
+      }
+      palLastFocus = null;
+    });
     if (palInput) {
       palInput.addEventListener('input', function () { filterPalette(palInput.value); });
       palInput.addEventListener('keydown', function (e) {

@@ -57,6 +57,8 @@
 }
 
 html.js.is-beige-theme {
+  color-scheme: light;
+  scrollbar-color: rgba(20, 19, 17, 0.28) #EAE3D6;
   --live-bg: #EAE3D6;
   --live-surface: #DFD7C8;
   --live-surface-2: #D4CBBA;
@@ -110,9 +112,30 @@ html.js .lockup img {
 }
 
 html {
+  color-scheme: dark;
+  scrollbar-color: rgba(242, 238, 231, 0.24) #11100E;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 28px);
   background: var(--live-bg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--live-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(242, 238, 231, 0.22);
+}
+
+html.js.is-beige-theme::-webkit-scrollbar-thumb {
+  background: rgba(20, 19, 17, 0.26);
 }
 
 html, body {
@@ -172,7 +195,7 @@ button {
 }
 
 .mono {
-  font-family: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: "Geist Mono", "Cascadia Mono", Consolas, ui-monospace, "SFMono-Regular", Menlo, monospace;
   font-size: var(--fs-mono);
   line-height: 1.4;
   letter-spacing: 0.08em;
@@ -204,7 +227,7 @@ button {
 }
 
 /* ---------- Custom Swiss Crosshair Cursor (Desktop fine pointer >=960px only) ---------- */
-@media (hover: hover) and (pointer: fine) and (min-width: 960px) {
+@media (any-hover: hover) and (any-pointer: fine) and (min-width: 960px) {
   .has-custom-cursor,
   .has-custom-cursor * {
     cursor: none !important;
@@ -250,7 +273,7 @@ button {
   padding: 5px 9px;
   background: var(--live-accent);
   color: #11100E;
-  font-family: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: "Geist Mono", "Cascadia Mono", Consolas, ui-monospace, "SFMono-Regular", Menlo, monospace;
   font-size: var(--fs-mono);
   line-height: 1;
   letter-spacing: 0.08em;
@@ -1113,15 +1136,19 @@ html:not(.js) .ledger__icon {
 .ledger__icon::before {
   left: 0;
   right: 0;
-  top: 6px;
-  height: 1.5px;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  height: 2px;
 }
 
 .ledger__icon::after {
   top: 0;
   bottom: 0;
-  left: 6px;
-  width: 1.5px;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 2px;
 }
 
 .ledger__item.is-open .ledger__icon {
@@ -1545,7 +1572,7 @@ html:not(.js) .bstat__cap {
   object-fit: cover;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (min-height: 700px) {
   .js .hw {
     padding-top: 0;
     scroll-margin-top: 0;
@@ -1714,9 +1741,12 @@ html:not(.js) .bstat__cap {
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-height: 699px) {
   .spec-slide__grid {
     row-gap: 18px;
+  }
+  .js .spec-ruler {
+    display: none;
   }
 }
 
@@ -1816,7 +1846,7 @@ html:not(.js) .bstat__cap {
   border: 0;
   background: transparent;
   color: var(--modal-text);
-  width: min(620px, calc(100vw - 32px));
+  width: min(620px, calc(100% - 32px));
   margin: 12vh auto auto;
   max-height: 76vh;
   overflow: visible;
@@ -1883,6 +1913,7 @@ html:not(.js) .bstat__cap {
   padding: 6px 0 14px;
   max-height: min(52vh, 420px);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .palette__group {
@@ -1962,7 +1993,7 @@ html:not(.js) .bstat__cap {
 /* ---------- Mobile Pocket Technical Dossier (<= 959px) ---------- */
 @media (max-width: 959px) {
   :root {
-    --wrap: calc(100vw - 40px);
+    --wrap: calc(100% - 40px);
     --header-h: 52px;
     --gutter: 16px;
   }
@@ -2021,6 +2052,11 @@ html:not(.js) .bstat__cap {
   .cursor-tag,
   .roster-preview {
     display: none !important;
+  }
+
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: auto !important;
   }
 
   .has-custom-cursor,
@@ -2308,7 +2344,7 @@ html:not(.js) .bstat__cap {
   }
 }
 
-@media (hover: none) {
+@media (any-hover: none) {
   .palette__foot {
     display: none;
   }
@@ -2327,6 +2363,11 @@ html:not(.js) .bstat__cap {
   .cursor-tag,
   .roster-preview {
     display: none !important;
+  }
+
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: auto !important;
   }
 
   .js .reveal {

@@ -35,7 +35,7 @@
   --u-grid-max-width: 102.5rem; /* 1640px default, overridable per variant */
   --u-grid-gutter: var(--u-space-s-m);
   --u-grid-margin: clamp(1.125rem, 0.4536rem + 2.9839vi, 3.25rem);  /* 18px -> 52px */
-  --u-wrap: min(calc(100vi - 2 * var(--u-grid-margin)), var(--u-grid-max-width));
+  --u-wrap: min(calc(100% - 2 * var(--u-grid-margin)), var(--u-grid-max-width));
   --u-measure: 66ch;
 }
 

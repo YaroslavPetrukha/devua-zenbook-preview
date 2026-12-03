@@ -2,10 +2,11 @@
   'use strict';
 
   var doc = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var desktopFineMQ = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 960px)');
+  var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce = reduceMQ.matches;
+  var desktopFineMQ = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (min-width: 960px)');
   var themeMorphMQ = window.matchMedia('(min-width: 960px)');
-  var hwDesktop = window.matchMedia('(min-width: 1024px)');
+  var hwDesktop = window.matchMedia('(min-width: 1024px) and (min-height: 700px)');
   var isDesktopFine = function () { return !reduce && desktopFineMQ.matches; };
   var hasIO = 'IntersectionObserver' in window;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -364,23 +365,42 @@
     inertiaLastSetY = pos;
   };
 
-  var runInertia = function () {
+  var isInnerScrollable = function (el, dy) {
+    while (el && el !== document.body && el !== doc) {
+      if (el.scrollHeight > el.clientHeight + 1) {
+        var cs = window.getComputedStyle(el);
+        if (cs.overflowY === 'auto' || cs.overflowY === 'scroll') {
+          if (dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+          if (dy < 0 && el.scrollTop > 0) return true;
+        }
+      }
+      el = el.parentElement;
+    }
+    return false;
+  };
+
+  var inertiaLastTime = 0;
+  var runInertia = function (now) {
     inertiaRaf = 0;
-    if (Math.abs(window.scrollY - inertiaLastSetY) > 3) {
+    if (Math.abs(window.scrollY - inertiaLastSetY) > 4) {
+      inertiaLastTime = 0;
       syncInertia(window.scrollY);
       return;
     }
+    var dt = inertiaLastTime ? Math.min(0.05, Math.max(0.001, (now - inertiaLastTime) / 1000)) : 1 / 60;
+    inertiaLastTime = now;
     var max = Math.max(0, doc.scrollHeight - window.innerHeight);
     inertiaTargetY = clamp(inertiaTargetY, 0, max);
     var diff = inertiaTargetY - inertiaCurY;
     if (Math.abs(diff) < 0.45) {
       inertiaCurY = inertiaTargetY;
       inertiaLastSetY = Math.round(inertiaCurY);
+      inertiaLastTime = 0;
       window.scrollTo(0, inertiaLastSetY);
       updateOnScroll();
       return;
     }
-    inertiaCurY += diff * 0.095;
+    inertiaCurY += diff * (1 - Math.exp(-6.0 * dt));
     inertiaLastSetY = Math.round(inertiaCurY);
     window.scrollTo(0, inertiaLastSetY);
     updateOnScroll();
@@ -391,13 +411,15 @@
     var max = Math.max(0, doc.scrollHeight - window.innerHeight);
     var dest = clamp(y, 0, max);
     if (reduce || instant || !isDesktopFine()) {
+      inertiaLastTime = 0;
       syncInertia(dest);
       window.scrollTo({ top: dest, behavior: (reduce || instant) ? 'auto' : 'smooth' });
       return;
     }
-    if (Math.abs(window.scrollY - inertiaLastSetY) > 3 || !inertiaRaf) {
+    if (Math.abs(window.scrollY - inertiaLastSetY) > 4 || !inertiaRaf) {
       inertiaCurY = window.scrollY;
       inertiaLastSetY = window.scrollY;
+      inertiaLastTime = 0;
     }
     inertiaTargetY = dest;
     if (!inertiaRaf) inertiaRaf = window.requestAnimationFrame(runInertia);
@@ -405,24 +427,44 @@
 
   if (!reduce) {
     window.addEventListener('wheel', function (e) {
-      if (!isDesktopFine()) return;
-      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if ((pal && pal.open) || (e.target && e.target.closest && e.target.closest('dialog, .palette__list'))) return;
-
-      e.preventDefault();
+      if (pal && pal.open) {
+        if (!e.target || !e.target.closest || !e.target.closest('.palette__list')) e.preventDefault();
+        return;
+      }
+      if (!isDesktopFine() || e.ctrlKey || e.metaKey || e.shiftKey) {
+        if (inertiaRaf) syncInertia(window.scrollY);
+        return;
+      }
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       var dy = e.deltaY;
       if (e.deltaMode === 1) dy *= 36;
       else if (e.deltaMode === 2) dy *= (window.innerHeight || 900);
+      if (!dy || isInnerScrollable(e.target, dy)) return;
 
-      if (Math.abs(window.scrollY - inertiaLastSetY) > 3 || !inertiaRaf) {
+      e.preventDefault();
+      if (Math.abs(window.scrollY - inertiaLastSetY) > 4 || !inertiaRaf) {
         inertiaCurY = window.scrollY;
         inertiaTargetY = window.scrollY;
         inertiaLastSetY = window.scrollY;
+        inertiaLastTime = 0;
       }
       var max = Math.max(0, doc.scrollHeight - window.innerHeight);
       inertiaTargetY = clamp(inertiaTargetY + dy, 0, max);
       if (!inertiaRaf) inertiaRaf = window.requestAnimationFrame(runInertia);
     }, { passive: false });
+
+    window.addEventListener('pointerdown', function () {
+      if (inertiaRaf) { inertiaLastTime = 0; syncInertia(window.scrollY); }
+    }, { passive: true });
+    window.addEventListener('touchstart', function () {
+      if (inertiaRaf) { inertiaLastTime = 0; syncInertia(window.scrollY); }
+    }, { passive: true });
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'PageUp' ||
+          e.key === 'PageDown' || e.key === 'Home' || e.key === 'End' || e.key === ' ') {
+        if (inertiaRaf) { inertiaLastTime = 0; syncInertia(window.scrollY); }
+      }
+    }, { passive: true });
   }
 
   specStops.forEach(function (btn) {
@@ -758,20 +800,27 @@
       }
     };
 
-    var tickCursor = function () {
+    var cursorLastTime = 0;
+    var tickCursor = function (now) {
       cursorLoop = 0;
       if (!isDesktopFine() || !cursorInit) {
+        cursorLastTime = 0;
         deactivateCursor();
         return;
       }
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
+      var dt = cursorLastTime ? Math.min(0.05, Math.max(0.001, (now - cursorLastTime) / 1000)) : 1 / 60;
+      cursorLastTime = now;
+      var aR = 1 - Math.exp(-11.5 * dt);
+      var aPX = 1 - Math.exp(-16.0 * dt);
+      var aPY = 1 - Math.exp(-10.5 * dt);
+      rx += (mx - rx) * aR;
+      ry += (my - ry) * aR;
 
       var targetPx = getRosterPreviewX();
       var targetPy = clamp(my - 83, 72, (window.innerHeight || 900) - 186);
       prevPy = py;
-      px += (targetPx - px) * 0.24;
-      py += (targetPy - py) * 0.16;
+      px += (targetPx - px) * aPX;
+      py += (targetPy - py) * aPY;
       var tilt = clamp((py - prevPy) * 0.45, -7, 7);
 
       cursorDot.style.transform = 'translate3d(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px,0)';
@@ -919,8 +968,9 @@
   }
 
   /* ---------- ⌘K Index Palette Modal ---------- */
-  if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
-    $$('.header__index-btn .kbd').forEach(function (k) { k.textContent = 'Ctrl K'; });
+  var bPlat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+  if (!/Mac|iPhone|iPad|iPod/i.test(bPlat)) {
+    $$('.header__index-btn .kbd, .palette__foot span:last-child').forEach(function (k) { k.textContent = k.textContent.replace(/⌘K/g, 'Ctrl K'); });
   }
 
   var pal = $('#palette');
@@ -1031,12 +1081,23 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K' || e.key === 'л' || e.key === 'Л')) {
+    if ((e.metaKey || e.ctrlKey) && (e.code === 'KeyK' || e.key === 'k' || e.key === 'K' || e.key === 'л' || e.key === 'Л')) {
       e.preventDefault();
       if (pal && pal.open) closePal({ restoreFocus: true });
       else openPal();
     }
   });
+
+  if (typeof reduceMQ.addEventListener === 'function') {
+    reduceMQ.addEventListener('change', function (e) {
+      reduce = e.matches;
+      if (reduce) {
+        doc.classList.remove('has-custom-cursor');
+        inertiaLastTime = 0;
+        syncInertia(window.scrollY);
+      }
+    });
+  }
 
   if (pal) {
     pal.addEventListener('cancel', function (e) {
