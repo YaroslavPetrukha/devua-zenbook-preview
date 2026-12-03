@@ -391,7 +391,7 @@
   var renderScrub = function (now) {
     scrubRaf = null;
     if (reduce || !coverImgWrap || !coverVisible) { scrubLastTime = 0; return; }
-    if (phoneMQ.matches || window.innerHeight < 441) {
+    if (phoneMQ.matches || window.innerHeight < 400) {
       scrubLastTime = 0;
       clearCoverTransforms();
       return;
@@ -707,7 +707,7 @@
       }
 
       var coverProg = null;
-      if (!reduce && coverVisible && !phoneMQ.matches && vh >= 441 && coverTrack) {
+      if (!reduce && coverVisible && !phoneMQ.matches && vh >= 400 && coverTrack) {
         var tr = coverTrack.getBoundingClientRect();
         var span = Math.max(1, coverTrack.offsetHeight - vh);
         coverProg = clamp(-tr.top / span, 0, 1);
@@ -744,7 +744,7 @@
       if (coverProg !== null) {
         scrubTarget = coverProg;
         kickScrub();
-      } else if (phoneMQ.matches || vh < 441) {
+      } else if (phoneMQ.matches || vh < 400) {
         clearCoverTransforms();
       }
 

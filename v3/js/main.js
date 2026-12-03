@@ -8,7 +8,7 @@
   var reduce = !forceMotion && reduceMQ.matches;
   var desktopFineMQ = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (min-width: 960px)');
   var themeMorphMQ = window.matchMedia('(min-width: 960px)');
-  var hwDesktop = window.matchMedia('(min-width: 1024px) and (min-height: 460px)');
+  var hwDesktop = window.matchMedia('(min-width: 1024px) and (min-height: 400px)');
   var isDesktopFine = function () { return !reduce && desktopFineMQ.matches; };
   var hasIO = 'IntersectionObserver' in window;
   var $ = function (s, r) { return (r || document).querySelector(s); };
