@@ -800,7 +800,7 @@
       var previewSrcs = {
         vadym: 'images/vadym-1-900.jpg',
         oksana: 'images/oksana-1-900.jpg',
-        serhiy: 'images/serhiy-1-900.jpg'
+        serhiy: 'images/serhiy-1-900.jpg?v=v2'
       };
       Object.keys(previewSrcs).forEach(function (key) {
         var im = document.createElement('img');
