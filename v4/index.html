@@ -13,12 +13,12 @@
 <meta property="og:description" content="Три герої, один ноутбук і уявний експеримент— усе звичне цифрове життя стерто, і треба збирати роботу заново.">
 <meta property="og:image" content="images/cover-1600.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B0A09'/%3E%3Crect x='10' y='10' width='12' height='12' fill='%23E86826'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" imagesrcset="images/cover-900.jpg 900w, images/cover-1600.jpg 1600w" imagesizes="(min-width: 1240px) 1140px, 92vw" fetchpriority="high">
 <script>document.documentElement.classList.add('js');if(/(?:^|[?&])motion=1(?:&|$)/.test(location.search))document.documentElement.classList.add('motion-on');</script>
-<link rel="stylesheet" href="css/fluid.css?v=win3">
-<link rel="stylesheet" href="css/style.css?v=win3">
+<link rel="stylesheet" href="css/fluid.css?v=final1">
+<link rel="stylesheet" href="css/style.css?v=final3">
 <script>if (!/(^|\.)dev\.ua$/.test(location.hostname)) { window['ga-disable-G-NK1LGHZB8B'] = true; }</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NK1LGHZB8B"></script>
 <script>
@@ -36,9 +36,14 @@
   <div class="bar__in wrap g12">
     <a class="bar__devua" href="https://dev.ua/" target="_blank" rel="noopener noreferrer" data-ga-event="click_devua_logo"><img src="images/logo-devua.png" alt="dev.ua" width="62" height="24" decoding="async"></a>
     <div class="bar__center">
+      <nav class="bar__nav" aria-label="Розділи матеріалу">
+        <a class="bar__nav-link" href="#intro" data-nav-target="#intro">Експеримент</a>
+        <a class="bar__nav-link" href="#heroes" data-nav-target="#heroes">Герої</a>
+        <a class="bar__nav-link" href="#hardware" data-nav-target="#hardware">Залізо</a>
+      </nav>
       <button class="bar__index" type="button" data-palette-open aria-haspopup="dialog" aria-controls="palette">
+        <span class="bar__index-bars" aria-hidden="true"><span></span><span></span></span>
         <span class="bar__index-label">Зміст</span>
-        <kbd class="bar__kbd mono">⌘K</kbd>
       </button>
     </div>
     <div class="lockup" role="img" aria-label="AMD та MTI">
@@ -70,28 +75,22 @@
           <li>
             <a class="roster__item is-active" href="#hero-vadym" data-hero-jump="vadym">
               <span class="roster__sq" aria-hidden="true"></span>
-              <span class="mono roster__num">01</span>
-              <span class="roster__slash" aria-hidden="true">/</span>
               <span class="roster__name">Вадим Лазарук</span>
-              <span class="roster__role">— фотограф</span>
+              <span class="roster__role">фотограф</span>
             </a>
           </li>
           <li>
             <a class="roster__item" href="#hero-oksana" data-hero-jump="oksana">
               <span class="roster__sq" aria-hidden="true"></span>
-              <span class="mono roster__num">02</span>
-              <span class="roster__slash" aria-hidden="true">/</span>
               <span class="roster__name">Оксана Борисюк</span>
-              <span class="roster__role">— MODUS&nbsp;X</span>
+              <span class="roster__role">MODUS&nbsp;X</span>
             </a>
           </li>
           <li>
             <a class="roster__item" href="#hero-serhiy" data-hero-jump="serhiy">
               <span class="roster__sq" aria-hidden="true"></span>
-              <span class="mono roster__num">03</span>
-              <span class="roster__slash" aria-hidden="true">/</span>
               <span class="roster__name">Сергій Колесниченко</span>
-              <span class="roster__role">— COO uCloud</span>
+              <span class="roster__role">COO uCloud</span>
             </a>
           </li>
         </ol>
@@ -135,7 +134,6 @@
 
             <div class="frame-bar" data-frame-bar="vadym">
               <div class="frame-bar__status">
-                <span class="mono frame-bar__counter" data-frame-counter>01 / 03</span>
                 <div class="frame-bar__dots" role="group" aria-label="Кадри Вадима Лазарука">
                   <button type="button" class="frame-bar__dot is-active" data-frame-pick="0" aria-label="Кадр 1: портрет Вадима Лазарука" aria-pressed="true"></button>
                   <button type="button" class="frame-bar__dot" data-frame-pick="1" aria-label="Кадр 2: Вадим за роботою в Lightroom" aria-pressed="false"></button>
@@ -169,18 +167,32 @@
         </div>
 
         <div class="hero__right">
-          <div class="hero-tabs" role="tablist" aria-label="Перемикач героїв">
+          <div class="hero-tabs hero-tabs--portraits" role="tablist" aria-label="Перемикач героїв">
             <span class="hero-tabs__indicator" aria-hidden="true"></span>
-            <button type="button" class="hero-tabs__btn is-active" role="tab" aria-selected="true" aria-controls="hero-vadym" tabindex="0" data-switch-hero="vadym" aria-label="01 Вадим Лазарук">
-              <span class="mono">01</span><span class="hero-tabs__short">Вадим</span>
+            <button type="button" class="hero-tabs__btn is-active" role="tab" aria-selected="true" aria-controls="hero-vadym" tabindex="0" data-switch-hero="vadym" aria-label="Вадим Лазарук">
+              <img class="hero-tabs__pic" src="images/vadym-1-900.jpg" width="900" height="600" alt="" aria-hidden="true" decoding="async">
+              <span class="hero-tabs__meta">
+                <span class="hero-tabs__name">Вадим Лазарук</span>
+                <span class="hero-tabs__short">Вадим</span>
+                <span class="hero-tabs__role">Фотограф</span>
+              </span>
             </button>
-            <button type="button" class="hero-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-oksana" tabindex="-1" data-switch-hero="oksana" aria-label="02 Оксана Борисюк">
-              <span class="mono">02</span><span class="hero-tabs__short">Оксана</span>
+            <button type="button" class="hero-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-oksana" tabindex="-1" data-switch-hero="oksana" aria-label="Оксана Борисюк">
+              <img class="hero-tabs__pic" src="images/oksana-1-900.jpg" width="900" height="600" alt="" aria-hidden="true" decoding="async">
+              <span class="hero-tabs__meta">
+                <span class="hero-tabs__name">Оксана Борисюк</span>
+                <span class="hero-tabs__short">Оксана</span>
+                <span class="hero-tabs__role">MODUS&nbsp;X</span>
+              </span>
             </button>
-            <button type="button" class="hero-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-serhiy" tabindex="-1" data-switch-hero="serhiy" aria-label="03 Сергій Колесниченко">
-              <span class="mono">03</span><span class="hero-tabs__short">Сергій</span>
+            <button type="button" class="hero-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-serhiy" tabindex="-1" data-switch-hero="serhiy" aria-label="Сергій Колесниченко">
+              <img class="hero-tabs__pic" src="images/serhiy-1-900.jpg" width="900" height="600" alt="" aria-hidden="true" decoding="async">
+              <span class="hero-tabs__meta">
+                <span class="hero-tabs__name">Сергій Колесниченко</span>
+                <span class="hero-tabs__short">Сергій</span>
+                <span class="hero-tabs__role">COO uCloud</span>
+              </span>
             </button>
-            <span class="hero-tabs__ref mono">01 / 03 · фотограф</span>
           </div>
 
           <header class="hero__header" data-frame-trigger="0">
@@ -194,7 +206,7 @@
 
           <section class="qa-reader" data-qa-reader="vadym" aria-label="Інтервʼю з Вадимом Лазаруком">
             <div class="qa-reader__head">
-              <span class="mono qa-reader__kicker">Інтервʼю · 3 питання</span>
+              <span class="mono qa-reader__kicker">Інтервʼю</span>
               <button type="button" class="qa-reader__all" data-qa-all="vadym" aria-expanded="false">
                 <span class="when-closed">Читати повне інтервʼю</span>
                 <span class="when-open">Згорнути питання</span>
@@ -204,7 +216,6 @@
             <div class="qa-list">
               <article class="qa-item is-open" data-qa-item="0" id="vadym-q1">
                 <button type="button" class="qa-item__trigger" aria-expanded="true" aria-controls="vadym-a1">
-                  <span class="mono qa-item__idx">01</span>
                   <span class="qa-item__q">Яку одну технологію ви точно взяли б із собою в&nbsp;нову професійну реальність?</span>
                   <span class="qa-item__icon" aria-hidden="true"></span>
                 </button>
@@ -218,7 +229,6 @@
 
               <article class="qa-item" data-qa-item="1" id="vadym-q2" data-frame-trigger="1">
                 <button type="button" class="qa-item__trigger" aria-expanded="false" aria-controls="vadym-a2">
-                  <span class="mono qa-item__idx">02</span>
                   <span class="qa-item__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span>
                   <span class="qa-item__icon" aria-hidden="true"></span>
                 </button>
@@ -232,7 +242,6 @@
 
               <article class="qa-item" data-qa-item="2" id="vadym-q3">
                 <button type="button" class="qa-item__trigger" aria-expanded="false" aria-controls="vadym-a3">
-                  <span class="mono qa-item__idx">03</span>
                   <span class="qa-item__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span>
                   <span class="qa-item__icon" aria-hidden="true"></span>
                 </button>
@@ -284,7 +293,6 @@
 
             <div class="frame-bar" data-frame-bar="oksana">
               <div class="frame-bar__status">
-                <span class="mono frame-bar__counter" data-frame-counter>01 / 03</span>
                 <div class="frame-bar__dots" role="group" aria-label="Кадри Оксани Борисюк">
                   <button type="button" class="frame-bar__dot is-active" data-frame-pick="0" aria-label="Кадр 1: Оксана у кріслі" aria-pressed="true"></button>
                   <button type="button" class="frame-bar__dot" data-frame-pick="1" aria-label="Кадр 2: Оксана за клавіатурою" aria-pressed="false"></button>
@@ -318,18 +326,32 @@
         </div>
 
         <div class="hero__right">
-          <div class="hero-tabs" role="tablist" aria-label="Перемикач героїв">
+          <div class="hero-tabs hero-tabs--portraits" role="tablist" aria-label="Перемикач героїв">
             <span class="hero-tabs__indicator" aria-hidden="true"></span>
-            <button type="button" class="hero-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-vadym" tabindex="-1" data-switch-hero="vadym" aria-label="01 Вадим Лазарук">
-              <span class="mono">01</span><span class="hero-tabs__short">Вадим</span>
+            <button type="button" class="hero-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-vadym" tabindex="-1" data-switch-hero="vadym" aria-label="Вадим Лазарук">
+              <img class="hero-tabs__pic" src="images/vadym-1-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <span class="hero-tabs__meta">
+                <span class="hero-tabs__name">Вадим Лазарук</span>
+                <span class="hero-tabs__short">Вадим</span>
+                <span class="hero-tabs__role">Фотограф</span>
+              </span>
             </button>
-            <button type="button" class="hero-tabs__btn is-active" role="tab" aria-selected="true" aria-controls="hero-oksana" tabindex="0" data-switch-hero="oksana" aria-label="02 Оксана Борисюк">
-              <span class="mono">02</span><span class="hero-tabs__short">Оксана</span>
+            <button type="button" class="hero-tabs__btn is-active" role="tab" aria-selected="true" aria-controls="hero-oksana" tabindex="0" data-switch-hero="oksana" aria-label="Оксана Борисюк">
+              <img class="hero-tabs__pic" src="images/oksana-1-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <span class="hero-tabs__meta">
+                <span class="hero-tabs__name">Оксана Борисюк</span>
+                <span class="hero-tabs__short">Оксана</span>
+                <span class="hero-tabs__role">MODUS&nbsp;X</span>
+              </span>
             </button>
-            <button type="button" class="hero-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-serhiy" tabindex="-1" data-switch-hero="serhiy" aria-label="03 Сергій Колесниченко">
-              <span class="mono">03</span><span class="hero-tabs__short">Сергій</span>
+            <button type="button" class="hero-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-serhiy" tabindex="-1" data-switch-hero="serhiy" aria-label="Сергій Колесниченко">
+              <img class="hero-tabs__pic" src="images/serhiy-1-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <span class="hero-tabs__meta">
+                <span class="hero-tabs__name">Сергій Колесниченко</span>
+                <span class="hero-tabs__short">Сергій</span>
+                <span class="hero-tabs__role">COO uCloud</span>
+              </span>
             </button>
-            <span class="hero-tabs__ref mono">02 / 03 · MODUS&nbsp;X</span>
           </div>
 
           <header class="hero__header" data-frame-trigger="0">
@@ -343,7 +365,7 @@
 
           <section class="qa-reader" data-qa-reader="oksana" aria-label="Інтервʼю з Оксаною Борисюк">
             <div class="qa-reader__head">
-              <span class="mono qa-reader__kicker">Інтервʼю · 5 питань</span>
+              <span class="mono qa-reader__kicker">Інтервʼю</span>
               <button type="button" class="qa-reader__all" data-qa-all="oksana" aria-expanded="false">
                 <span class="when-closed">Читати повне інтервʼю</span>
                 <span class="when-open">Згорнути питання</span>
@@ -353,7 +375,6 @@
             <div class="qa-list">
               <article class="qa-item is-open" data-qa-item="0" id="oksana-q1">
                 <button type="button" class="qa-item__trigger" aria-expanded="true" aria-controls="oksana-a1">
-                  <span class="mono qa-item__idx">01</span>
                   <span class="qa-item__q">Яку одну технологію ви точно взяли б із собою в&nbsp;нову професійну реальність?</span>
                   <span class="qa-item__icon" aria-hidden="true"></span>
                 </button>
@@ -367,7 +388,6 @@
 
               <article class="qa-item" data-qa-item="1" id="oksana-q2">
                 <button type="button" class="qa-item__trigger" aria-expanded="false" aria-controls="oksana-a2">
-                  <span class="mono qa-item__idx">02</span>
                   <span class="qa-item__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span>
                   <span class="qa-item__icon" aria-hidden="true"></span>
                 </button>
@@ -381,7 +401,6 @@
 
               <article class="qa-item" data-qa-item="2" id="oksana-q3">
                 <button type="button" class="qa-item__trigger" aria-expanded="false" aria-controls="oksana-a3">
-                  <span class="mono qa-item__idx">03</span>
                   <span class="qa-item__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span>
                   <span class="qa-item__icon" aria-hidden="true"></span>
                 </button>
@@ -395,7 +414,6 @@
 
               <article class="qa-item" data-qa-item="3" id="oksana-q4">
                 <button type="button" class="qa-item__trigger" aria-expanded="false" aria-controls="oksana-a4">
-                  <span class="mono qa-item__idx">04</span>
                   <span class="qa-item__q">Що ви відновлювали б насамперед, якби втратили звичні інструменти, процеси та інфраструктуру?</span>
                   <span class="qa-item__icon" aria-hidden="true"></span>
                 </button>
@@ -409,7 +427,6 @@
 
               <article class="qa-item" data-qa-item="4" id="oksana-q5">
                 <button type="button" class="qa-item__trigger" aria-expanded="false" aria-controls="oksana-a5">
-                  <span class="mono qa-item__idx">05</span>
                   <span class="qa-item__q">Професійна деформація чи нова точка відліку?</span>
                   <span class="qa-item__icon" aria-hidden="true"></span>
                 </button>
@@ -455,13 +472,12 @@
                 <img src="images/serhiy-2-1600.jpg" srcset="images/serhiy-2-900.jpg 900w, images/serhiy-2-1600.jpg 1600w" sizes="(min-width: 1440px) 780px, (min-width: 960px) 46vw, 100vw" width="1600" height="1067" alt="Сергій Колесниченко переглядає dev.ua на відкритому ноутбуці" decoding="async">
               </figure>
               <figure class="hero__frame" data-frame="2">
-                <img src="images/serhiy-3-1600.jpg" srcset="images/serhiy-3-900.jpg 900w, images/serhiy-3-1600.jpg 1600w" sizes="(min-width: 1440px) 780px, (min-width: 960px) 46vw, 100vw" width="1600" height="1067" alt="Сергій Колесниченко стоїть із закритим ноутбуком у руках" decoding="async">
+                <img src="images/serhiy-3-1600.jpg?v=crop2" srcset="images/serhiy-3-900.jpg?v=crop2 900w, images/serhiy-3-1600.jpg?v=crop2 1600w" sizes="(min-width: 1440px) 780px, (min-width: 960px) 46vw, 100vw" width="1600" height="1067" alt="Портрет Сергія Колесниченка в студії" decoding="async">
               </figure>
             </div>
 
             <div class="frame-bar" data-frame-bar="serhiy">
               <div class="frame-bar__status">
-                <span class="mono frame-bar__counter" data-frame-counter>01 / 03</span>
                 <div class="frame-bar__dots" role="group" aria-label="Кадри Сергія Колесниченка">
                   <button type="button" class="frame-bar__dot is-active" data-frame-pick="0" aria-label="Кадр 1: Сергій із ноутбуком" aria-pressed="true"></button>
                   <button type="button" class="frame-bar__dot" data-frame-pick="1" aria-label="Кадр 2: Сергій переглядає dev.ua" aria-pressed="false"></button>
@@ -476,7 +492,7 @@
                   <img src="images/serhiy-2-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
                 </button>
                 <button type="button" class="frame-bar__thumb" data-frame-pick="2" aria-label="Показати кадр 3" aria-pressed="false">
-                  <img src="images/serhiy-3-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <img src="images/serhiy-3-900.jpg?v=crop2" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
                 </button>
               </div>
             </div>
@@ -495,18 +511,32 @@
         </div>
 
         <div class="hero__right">
-          <div class="hero-tabs" role="tablist" aria-label="Перемикач героїв">
+          <div class="hero-tabs hero-tabs--portraits" role="tablist" aria-label="Перемикач героїв">
             <span class="hero-tabs__indicator" aria-hidden="true"></span>
-            <button type="button" class="hero-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-vadym" tabindex="-1" data-switch-hero="vadym" aria-label="01 Вадим Лазарук">
-              <span class="mono">01</span><span class="hero-tabs__short">Вадим</span>
+            <button type="button" class="hero-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-vadym" tabindex="-1" data-switch-hero="vadym" aria-label="Вадим Лазарук">
+              <img class="hero-tabs__pic" src="images/vadym-1-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <span class="hero-tabs__meta">
+                <span class="hero-tabs__name">Вадим Лазарук</span>
+                <span class="hero-tabs__short">Вадим</span>
+                <span class="hero-tabs__role">Фотограф</span>
+              </span>
             </button>
-            <button type="button" class="hero-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-oksana" tabindex="-1" data-switch-hero="oksana" aria-label="02 Оксана Борисюк">
-              <span class="mono">02</span><span class="hero-tabs__short">Оксана</span>
+            <button type="button" class="hero-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-oksana" tabindex="-1" data-switch-hero="oksana" aria-label="Оксана Борисюк">
+              <img class="hero-tabs__pic" src="images/oksana-1-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <span class="hero-tabs__meta">
+                <span class="hero-tabs__name">Оксана Борисюк</span>
+                <span class="hero-tabs__short">Оксана</span>
+                <span class="hero-tabs__role">MODUS&nbsp;X</span>
+              </span>
             </button>
-            <button type="button" class="hero-tabs__btn is-active" role="tab" aria-selected="true" aria-controls="hero-serhiy" tabindex="0" data-switch-hero="serhiy" aria-label="03 Сергій Колесниченко">
-              <span class="mono">03</span><span class="hero-tabs__short">Сергій</span>
+            <button type="button" class="hero-tabs__btn is-active" role="tab" aria-selected="true" aria-controls="hero-serhiy" tabindex="0" data-switch-hero="serhiy" aria-label="Сергій Колесниченко">
+              <img class="hero-tabs__pic" src="images/serhiy-1-900.jpg" width="900" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <span class="hero-tabs__meta">
+                <span class="hero-tabs__name">Сергій Колесниченко</span>
+                <span class="hero-tabs__short">Сергій</span>
+                <span class="hero-tabs__role">COO uCloud</span>
+              </span>
             </button>
-            <span class="hero-tabs__ref mono">03 / 03 · COO uCloud</span>
           </div>
 
           <header class="hero__header" data-frame-trigger="0">
@@ -520,7 +550,7 @@
 
           <section class="qa-reader" data-qa-reader="serhiy" aria-label="Інтервʼю з Сергієм Колесниченком">
             <div class="qa-reader__head">
-              <span class="mono qa-reader__kicker">Інтервʼю · 2 питання</span>
+              <span class="mono qa-reader__kicker">Інтервʼю</span>
               <button type="button" class="qa-reader__all" data-qa-all="serhiy" aria-expanded="false">
                 <span class="when-closed">Читати повне інтервʼю</span>
                 <span class="when-open">Згорнути питання</span>
@@ -530,7 +560,6 @@
             <div class="qa-list">
               <article class="qa-item is-open" data-qa-item="0" id="serhiy-q1">
                 <button type="button" class="qa-item__trigger" aria-expanded="true" aria-controls="serhiy-a1">
-                  <span class="mono qa-item__idx">01</span>
                   <span class="qa-item__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span>
                   <span class="qa-item__icon" aria-hidden="true"></span>
                 </button>
@@ -546,7 +575,6 @@
 
               <article class="qa-item" data-qa-item="1" id="serhiy-q2" data-frame-trigger="1">
                 <button type="button" class="qa-item__trigger" aria-expanded="false" aria-controls="serhiy-a2">
-                  <span class="mono qa-item__idx">02</span>
                   <span class="qa-item__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span>
                   <span class="qa-item__icon" aria-hidden="true"></span>
                 </button>
@@ -804,56 +832,54 @@
   </div>
 </dialog>
 
-<!-- ⌘K Command Palette -->
-<dialog class="palette" id="palette" aria-label="Зміст спецпроєкту">
+<!-- Редакційний зміст (мобільне меню та швидкий перехід) -->
+<dialog class="palette palette--drawer" id="palette" aria-label="Зміст спецпроєкту">
   <div class="palette__box">
-    <div class="palette__search">
-      <span class="palette__icon" aria-hidden="true"></span>
-      <input class="palette__input" type="search" placeholder="Куди перейти? Герой, питання, залізо…" aria-label="Пошук по змісту" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list">
-      <kbd class="bar__kbd mono">esc</kbd>
+    <div class="palette__head">
+      <span class="palette__title">Зміст матеріалу</span>
+      <button type="button" class="palette__close" data-palette-close aria-label="Закрити зміст">×</button>
     </div>
     <div class="palette__list" id="palette-list" role="listbox" aria-label="Список розділів і питань">
       <div class="palette__grp" role="group" aria-labelledby="pg-sec">
         <div class="palette__group mono" id="pg-sec">Розділи</div>
-        <div role="option" id="pal-opt-0" aria-selected="false" data-target="#cover"><span>Обкладинка</span><span class="mono">00</span></div>
-        <div role="option" id="pal-opt-1" aria-selected="false" data-target="#intro"><span>Уявний експеримент</span><span class="mono">01</span></div>
+        <div role="option" id="pal-opt-0" aria-selected="false" data-target="#cover"><span>Обкладинка</span></div>
+        <div role="option" id="pal-opt-1" aria-selected="false" data-target="#intro"><span>Експеримент</span></div>
       </div>
 
       <div class="palette__grp" role="group" aria-labelledby="pg-vadym">
-        <div class="palette__group mono" id="pg-vadym">01 · Вадим Лазарук — фотограф</div>
-        <div role="option" id="pal-opt-2" aria-selected="false" data-target="#hero-vadym" data-hero-id="vadym"><span>Історія Вадима Лазарука <em>· фотограф</em></span><span class="mono">3 питання</span></div>
-        <div role="option" id="pal-opt-3" aria-selected="false" data-target="#vadym-q1" data-hero-id="vadym" data-q="0"><span class="palette__q">Яку одну технологію ви точно взяли б із собою в нову професійну реальність?</span><span class="mono">Q1</span></div>
-        <div role="option" id="pal-opt-4" aria-selected="false" data-target="#vadym-q2" data-hero-id="vadym" data-q="1"><span class="palette__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span><span class="mono">Q2</span></div>
-        <div role="option" id="pal-opt-5" aria-selected="false" data-target="#vadym-q3" data-hero-id="vadym" data-q="2"><span class="palette__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span><span class="mono">Q3</span></div>
+        <div class="palette__group mono" id="pg-vadym">Вадим Лазарук — фотограф</div>
+        <div role="option" id="pal-opt-2" aria-selected="false" data-target="#hero-vadym" data-hero-id="vadym"><span>Історія Вадима Лазарука <em>· фотограф</em></span></div>
+        <div role="option" id="pal-opt-3" aria-selected="false" data-target="#vadym-q1" data-hero-id="vadym" data-q="0"><span class="palette__q">Яку одну технологію ви точно взяли б із собою в нову професійну реальність?</span></div>
+        <div role="option" id="pal-opt-4" aria-selected="false" data-target="#vadym-q2" data-hero-id="vadym" data-q="1"><span class="palette__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span></div>
+        <div role="option" id="pal-opt-5" aria-selected="false" data-target="#vadym-q3" data-hero-id="vadym" data-q="2"><span class="palette__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span></div>
       </div>
 
       <div class="palette__grp" role="group" aria-labelledby="pg-oksana">
-        <div class="palette__group mono" id="pg-oksana">02 · Оксана Борисюк — MODUS&nbsp;X</div>
-        <div role="option" id="pal-opt-6" aria-selected="false" data-target="#hero-oksana" data-hero-id="oksana"><span>Історія Оксани Борисюк <em>· MODUS&nbsp;X</em></span><span class="mono">5 питань</span></div>
-        <div role="option" id="pal-opt-7" aria-selected="false" data-target="#oksana-q1" data-hero-id="oksana" data-q="0"><span class="palette__q">Яку одну технологію ви точно взяли б із собою в нову професійну реальність?</span><span class="mono">Q1</span></div>
-        <div role="option" id="pal-opt-8" aria-selected="false" data-target="#oksana-q2" data-hero-id="oksana" data-q="1"><span class="palette__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span><span class="mono">Q2</span></div>
-        <div role="option" id="pal-opt-9" aria-selected="false" data-target="#oksana-q3" data-hero-id="oksana" data-q="2"><span class="palette__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span><span class="mono">Q3</span></div>
-        <div role="option" id="pal-opt-10" aria-selected="false" data-target="#oksana-q4" data-hero-id="oksana" data-q="3"><span class="palette__q">Що ви відновлювали б насамперед, якби втратили звичні інструменти, процеси та інфраструктуру?</span><span class="mono">Q4</span></div>
-        <div role="option" id="pal-opt-11" aria-selected="false" data-target="#oksana-q5" data-hero-id="oksana" data-q="4"><span class="palette__q">Професійна деформація чи нова точка відліку?</span><span class="mono">Q5</span></div>
+        <div class="palette__group mono" id="pg-oksana">Оксана Борисюк — MODUS&nbsp;X</div>
+        <div role="option" id="pal-opt-6" aria-selected="false" data-target="#hero-oksana" data-hero-id="oksana"><span>Історія Оксани Борисюк <em>· MODUS&nbsp;X</em></span></div>
+        <div role="option" id="pal-opt-7" aria-selected="false" data-target="#oksana-q1" data-hero-id="oksana" data-q="0"><span class="palette__q">Яку одну технологію ви точно взяли б із собою в нову професійну реальність?</span></div>
+        <div role="option" id="pal-opt-8" aria-selected="false" data-target="#oksana-q2" data-hero-id="oksana" data-q="1"><span class="palette__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span></div>
+        <div role="option" id="pal-opt-9" aria-selected="false" data-target="#oksana-q3" data-hero-id="oksana" data-q="2"><span class="palette__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span></div>
+        <div role="option" id="pal-opt-10" aria-selected="false" data-target="#oksana-q4" data-hero-id="oksana" data-q="3"><span class="palette__q">Що ви відновлювали б насамперед, якби втратили звичні інструменти, процеси та інфраструктуру?</span></div>
+        <div role="option" id="pal-opt-11" aria-selected="false" data-target="#oksana-q5" data-hero-id="oksana" data-q="4"><span class="palette__q">Професійна деформація чи нова точка відліку?</span></div>
       </div>
 
       <div class="palette__grp" role="group" aria-labelledby="pg-serhiy">
-        <div class="palette__group mono" id="pg-serhiy">03 · Сергій Колесниченко — COO uCloud</div>
-        <div role="option" id="pal-opt-12" aria-selected="false" data-target="#hero-serhiy" data-hero-id="serhiy"><span>Історія Сергія Колесниченка <em>· COO uCloud</em></span><span class="mono">2 питання</span></div>
-        <div role="option" id="pal-opt-13" aria-selected="false" data-target="#serhiy-q1" data-hero-id="serhiy" data-q="0"><span class="palette__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span><span class="mono">Q1</span></div>
-        <div role="option" id="pal-opt-14" aria-selected="false" data-target="#serhiy-q2" data-hero-id="serhiy" data-q="1"><span class="palette__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span><span class="mono">Q2</span></div>
+        <div class="palette__group mono" id="pg-serhiy">Сергій Колесниченко — COO uCloud</div>
+        <div role="option" id="pal-opt-12" aria-selected="false" data-target="#hero-serhiy" data-hero-id="serhiy"><span>Історія Сергія Колесниченка <em>· COO uCloud</em></span></div>
+        <div role="option" id="pal-opt-13" aria-selected="false" data-target="#serhiy-q1" data-hero-id="serhiy" data-q="0"><span class="palette__q">Які навички залишаться актуальними незалежно від розвитку ШІ?</span></div>
+        <div role="option" id="pal-opt-14" aria-selected="false" data-target="#serhiy-q2" data-hero-id="serhiy" data-q="1"><span class="palette__q">Що сьогодні важливіше: знати конкретні інструменти чи вміти швидко опановувати нові?</span></div>
       </div>
 
       <div class="palette__grp" role="group" aria-labelledby="pg-hw">
         <div class="palette__group mono" id="pg-hw">Ноутбук та партнери</div>
-        <div role="option" id="pal-opt-15" aria-selected="false" data-target="#hardware"><span>Залізо: процесор, NPU, памʼять, дисплей</span><span class="mono">50 TOPS</span></div>
-        <div role="option" id="pal-opt-16" aria-selected="false" data-target="#signoff"><span>Де придбати</span><span class="mono">MTI</span></div>
+        <div role="option" id="pal-opt-15" aria-selected="false" data-target="#hardware"><span>Залізо: процесор, NPU, памʼять, дисплей</span></div>
+        <div role="option" id="pal-opt-16" aria-selected="false" data-target="#signoff"><span>Де придбати</span></div>
       </div>
     </div>
-    <p class="palette__foot mono"><span><kbd class="bar__kbd">↑</kbd><kbd class="bar__kbd">↓</kbd> вибір</span><span><kbd class="bar__kbd">↵</kbd> перейти</span></p>
   </div>
 </dialog>
 
-<script src="js/main.js?v=win3" defer></script>
+<script src="js/main.js?v=final3" defer></script>
 </body>
 </html>

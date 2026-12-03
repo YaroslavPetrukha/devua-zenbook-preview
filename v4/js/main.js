@@ -25,12 +25,37 @@
     }
   };
 
-  /* ---------- Shortcut hint (⌘K on Apple, Ctrl K elsewhere) */
-  var cPlat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
-  if (!/Mac|iPhone|iPad|iPod/i.test(cPlat)) {
-    $$('.bar__index .bar__kbd, .palette__foot span:last-child').forEach(function (kbd) {
-      kbd.textContent = kbd.textContent.replace(/⌘K/g, 'Ctrl K');
+  /* ---------- Desktop Top Bar Section Nav (#intro / #heroes / #hardware) */
+  var navLinks = $$('.bar__nav-link[data-nav-target]');
+  var setActiveNavLink = function (sel) {
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute('data-nav-target') === sel;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
     });
+  };
+  navLinks.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var sel = a.getAttribute('data-nav-target');
+      var target = $(sel);
+      if (target) {
+        if (typeof window.gtag === 'function') gtag('event', 'palette_jump', { target: sel });
+        smoothScrollTo(target, false);
+        setActiveNavLink(sel);
+      }
+    });
+  });
+
+  if (navLinks.length && hasIO) {
+    var navTargets = ['#intro', '#heroes', '#hardware'].map(function (s) { return $(s); }).filter(Boolean);
+    var navIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActiveNavLink('#' + entry.target.id);
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    navTargets.forEach(function (el) { navIO.observe(el); });
   }
 
   /* ---------- Reveal on scroll (.reveal, .hw__title .line, .hw-metric, [data-signoff-plate]) */
@@ -429,127 +454,12 @@
   updateProgressBar(window.scrollY);
   updateCoverDepth(window.scrollY);
 
-  /* ---------- Stylized Optical Lens Cursor ((hover: hover) & (pointer: fine) & >= 960px) */
-  var cursorEl = null;
-  var cursorDot = null;
-  var cursorRing = null;
-  var cursorLabel = null;
-  var mx = -100, my = -100, rx = -100, ry = -100;
-  var cursorRaf = 0;
-  var lastCursorScrollY = -1;
-
-  var setCursorBadge = function (text, interactive) {
-    if (!cursorEl || !cursorLabel) return;
-    if (text) {
-      if (cursorLabel.textContent !== text) cursorLabel.textContent = text;
-      cursorEl.classList.add('is-badge');
-      cursorEl.classList.remove('is-interactive');
-    } else {
-      cursorEl.classList.remove('is-badge');
-      cursorEl.classList.toggle('is-interactive', !!interactive);
-    }
-  };
-
-  var refreshCursorTarget = function (tgt) {
-    if (!desktopEnhanced || !cursorEl) return;
-    if (tgt && tgt.closest) {
-      if (tgt.closest('[data-lightbox-open]')) {
-        setCursorBadge('Переглянути ↗', false);
-      } else if (tgt.closest('.hero__next, .signoff__text a')) {
-        setCursorBadge('Далі →', false);
-      } else if (tgt.closest('.frame-bar__thumb, .frame-bar__dot')) {
-        setCursorBadge('Змінити кадр', false);
-      } else if (tgt.closest('.filmstrip__track')) {
-        setCursorBadge('Тягни ↔', false);
-      } else if (tgt.closest('a, button, [role="tab"], [role="option"]')) {
-        setCursorBadge('', true);
-      } else {
-        setCursorBadge('', false);
-      }
-    } else {
-      setCursorBadge('', false);
-    }
-  };
-
-  syncCursorUnderPointer = function (scrollYNow, force) {
-    if (!desktopEnhanced || !cursorEl || mx < 0 || my < 0 || !cursorEl.classList.contains('is-visible')) return;
-    if (!force && Math.abs(scrollYNow - lastCursorScrollY) < 6) return;
-    lastCursorScrollY = scrollYNow;
-    refreshCursorTarget(document.elementFromPoint(mx, my));
-  };
-
-  var cursorLastTime = 0;
-  var tickCursor = function (now) {
-    cursorRaf = 0;
-    if (!desktopEnhanced || !cursorEl) { cursorLastTime = 0; return; }
-    var modalOpen = (palette && palette.open) || (lightbox && lightbox.open);
-    cursorEl.classList.toggle('is-hidden-modal', !!modalOpen);
-
-    var dt = cursorLastTime ? Math.min(0.05, Math.max(0.001, (now - cursorLastTime) / 1000)) : 1 / 60;
-    cursorLastTime = now;
-    var alpha = 1 - Math.exp(-11.5 * dt);
-    rx += (mx - rx) * alpha;
-    ry += (my - ry) * alpha;
-
-    cursorDot.style.transform = 'translate3d(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px,0)';
-    cursorRing.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
-
-    if (Math.hypot(mx - rx, my - ry) > 0.25) {
-      cursorRaf = window.requestAnimationFrame(tickCursor);
-    } else {
-      cursorLastTime = 0;
-    }
-  };
-
-  var ensureLensCursor = function () {
-    if (cursorEl) return;
-    cursorEl = document.createElement('div');
-    cursorEl.className = 'lens-cursor';
-    cursorEl.setAttribute('aria-hidden', 'true');
-    cursorEl.innerHTML = '<span class="lens-cursor__dot"></span><span class="lens-cursor__ring"><span class="lens-cursor__label mono"></span></span>';
-    document.body.appendChild(cursorEl);
-    cursorDot = $('.lens-cursor__dot', cursorEl);
-    cursorRing = $('.lens-cursor__ring', cursorEl);
-    cursorLabel = $('.lens-cursor__label', cursorEl);
-
-    document.addEventListener('pointermove', function (e) {
-      if (!desktopEnhanced || e.pointerType !== 'mouse') return;
-      document.body.classList.add('has-lens-cursor');
-      mx = e.clientX;
-      my = e.clientY;
-      if (!cursorEl.classList.contains('is-visible')) {
-        rx = mx;
-        ry = my;
-        cursorEl.classList.add('is-visible');
-      }
-
-      refreshCursorTarget(e.target);
-
-      if (!cursorRaf) {
-        cursorRaf = window.requestAnimationFrame(tickCursor);
-      }
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', function () {
-      document.body.classList.remove('has-lens-cursor');
-      if (cursorEl) cursorEl.classList.remove('is-visible');
-    });
-
-    window.addEventListener('touchstart', function () {
-      document.body.classList.remove('has-lens-cursor');
-      if (cursorEl) cursorEl.classList.remove('is-visible');
-    }, { passive: true });
-  };
-
+  /* ---------- Desktop Enhanced Mode (native OS cursor preserved) */
   var syncDesktopEffects = function () {
     reduce = !forceMotion && reduceQuery.matches;
     desktopEnhanced = desktopQuery.matches && !reduce;
 
-    if (desktopEnhanced) {
-      ensureLensCursor();
-    } else {
-      document.body.classList.remove('has-lens-cursor');
-      if (cursorEl) cursorEl.classList.remove('is-visible');
+    if (!desktopEnhanced) {
       isInertialScrolling = false;
       scrollVelocity = 0;
       currentSkewDeg = 0;
@@ -884,7 +794,7 @@
     },
     {
       src: 'images/detail-lid-1200.jpg',
-      title: '07 · Кришка Ceraluminum',
+      title: 'Кришка корпусу',
       alt: 'Фрезерований край кришки корпусу ноутбука на темному столі'
     }
   ];
@@ -922,12 +832,15 @@
       if (nextBtn) nextBtn.disabled = currentSlide === cards.length - 1;
     };
 
-    var targetLeftForCard = function (card) {
+    var targetLeftForIndex = function (idx) {
+      var card = cards[idx];
       if (!track || !card) return 0;
       if (window.innerWidth <= 599) {
         return Math.max(0, card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2);
       }
-      return Math.max(0, card.offsetLeft - cards[0].offsetLeft);
+      var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (cards.length <= 1) return 0;
+      return Math.round((idx / (cards.length - 1)) * maxScroll);
     };
 
     var goToSlide = function (idx) {
@@ -937,7 +850,7 @@
       manualTargetIdx = targetIdx;
       manualTargetUntil = performance.now() + 750;
       track.scrollTo({
-        left: targetLeftForCard(targetCard),
+        left: targetLeftForIndex(targetIdx),
         behavior: reduce ? 'auto' : 'smooth'
       });
       updateFilmstripUI(targetIdx);
@@ -970,7 +883,7 @@
         var x = track.scrollLeft;
 
         if (manualTargetIdx !== null) {
-          var targetX = targetLeftForCard(cards[manualTargetIdx]);
+          var targetX = targetLeftForIndex(manualTargetIdx);
           if (Math.abs(x - targetX) <= 4 || performance.now() >= manualTargetUntil) {
             manualTargetIdx = null;
           }
@@ -979,7 +892,7 @@
           var best = 0;
           var bestDist = Infinity;
           cards.forEach(function (c, i) {
-            var dist = Math.abs(targetLeftForCard(c) - x);
+            var dist = Math.abs(targetLeftForIndex(i) - x);
             if (dist < bestDist) {
               bestDist = dist;
               best = i;
@@ -1100,7 +1013,6 @@
   var openLightbox = function (idx, triggerEl) {
     if (!lightbox) return;
     lbLastFocus = triggerEl || document.activeElement;
-    if (cursorEl) cursorEl.classList.add('is-hidden-modal');
     renderLightboxSlide(idx, false);
     if (typeof lightbox.showModal === 'function') {
       if (!lightbox.open) lightbox.showModal();
@@ -1118,7 +1030,6 @@
     if (!lightbox || !lightbox.open) return;
     if (typeof lightbox.close === 'function') lightbox.close();
     else lightbox.removeAttribute('open');
-    if (cursorEl) cursorEl.classList.remove('is-hidden-modal');
     if (lbLastFocus && typeof lbLastFocus.focus === 'function') {
       lbLastFocus.focus({ preventScroll: true });
     }
@@ -1147,8 +1058,9 @@
     });
   }
 
-  /* ---------- ⌘K Command Palette */
+  /* ---------- Editorial Navigation Drawer (Mobile + Menu) */
   var palInput = $('.palette__input', palette);
+  var palCloseBtn = $('[data-palette-close]', palette);
   var palOptions = $$('[role="option"]', palette);
   var palActiveIdx = -1;
   var palLastFocus = null;
@@ -1193,13 +1105,14 @@
   var openPalette = function () {
     if (!palette || palette.open) return;
     palLastFocus = document.activeElement;
-    if (cursorEl) cursorEl.classList.add('is-hidden-modal');
     if (typeof palette.showModal === 'function') palette.showModal();
     else palette.setAttribute('open', '');
     if (palInput) {
       palInput.value = '';
       filterPalette('');
       palInput.focus();
+    } else if (palCloseBtn) {
+      palCloseBtn.focus({ preventScroll: true });
     }
     if (typeof window.gtag === 'function') {
       gtag('event', 'palette_open');
@@ -1211,7 +1124,6 @@
     if (typeof palette.close === 'function') palette.close();
     else {
       palette.removeAttribute('open');
-      if (cursorEl) cursorEl.classList.remove('is-hidden-modal');
       if (palLastFocus && typeof palLastFocus.focus === 'function') {
         palLastFocus.focus({ preventScroll: true });
       }
@@ -1264,13 +1176,9 @@
     btn.addEventListener('click', openPalette);
   });
 
-  document.addEventListener('keydown', function (e) {
-    if ((e.metaKey || e.ctrlKey) && (e.code === 'KeyK' || e.key === 'k' || e.key === 'K' || e.key === 'л' || e.key === 'Л')) {
-      e.preventDefault();
-      if (palette && palette.open) closePalette();
-      else openPalette();
-    }
-  });
+  if (palCloseBtn) {
+    palCloseBtn.addEventListener('click', closePalette);
+  }
 
   if (palette) {
     palette.addEventListener('cancel', function (e) {
@@ -1278,7 +1186,6 @@
       closePalette();
     });
     palette.addEventListener('close', function () {
-      if (cursorEl) cursorEl.classList.remove('is-hidden-modal');
       if (palLastFocus && typeof palLastFocus.focus === 'function') {
         palLastFocus.focus({ preventScroll: true });
       }

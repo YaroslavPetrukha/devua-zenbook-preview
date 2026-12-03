@@ -356,6 +356,46 @@
   var inertiaLastSetY = window.scrollY;
   var inertiaRaf = 0;
 
+  var specSnapTimer = 0;
+  var isSnappingSpec = false;
+  var isPointerDown = false;
+  var lastWheelDir = 0;
+
+  var cancelSpecSnap = function () {
+    if (specSnapTimer) {
+      window.clearTimeout(specSnapTimer);
+      specSnapTimer = 0;
+    }
+  };
+
+  var snapHardwareSlide = function () {
+    specSnapTimer = 0;
+    if (reduce || !hwDesktop.matches || !specStage || specSlides.length < 2) return;
+    if (isPointerDown || (pal && pal.open)) return;
+    var vh = window.innerHeight || 900;
+    var rect = specStage.getBoundingClientRect();
+    var travel = Math.max(1, specStage.offsetHeight - vh);
+    if (rect.top >= -4 || rect.top <= -(travel - 4)) return;
+
+    var count = specSlides.length;
+    var rawP = clamp(-rect.top / travel, 0, 1);
+    var biased = rawP * (count - 1) + (lastWheelDir * 0.16);
+    var targetIdx = clamp(Math.round(biased), 0, count - 1);
+    var stageTop = rect.top + window.scrollY;
+    var dest = Math.round(stageTop + (targetIdx / (count - 1)) * travel);
+    lastWheelDir = 0;
+
+    if (Math.abs(dest - window.scrollY) <= 2) return;
+    isSnappingSpec = true;
+    scrollToY(dest, false);
+  };
+
+  var scheduleSpecSnap = function (delay) {
+    cancelSpecSnap();
+    if (reduce || !hwDesktop.matches || !specStage || specSlides.length < 2 || isPointerDown) return;
+    specSnapTimer = window.setTimeout(snapHardwareSlide, typeof delay === 'number' ? delay : 140);
+  };
+
   var syncInertia = function (y) {
     if (inertiaRaf) {
       window.cancelAnimationFrame(inertiaRaf);
@@ -400,6 +440,11 @@
       inertiaLastTime = 0;
       window.scrollTo(0, inertiaLastSetY);
       updateOnScroll();
+      if (isSnappingSpec) {
+        isSnappingSpec = false;
+      } else {
+        scheduleSpecSnap(40);
+      }
       return;
     }
     inertiaCurY += diff * (1 - Math.exp(-6.0 * dt));
@@ -444,6 +489,9 @@
       if (!dy || isInnerScrollable(e.target, dy)) return;
 
       e.preventDefault();
+      cancelSpecSnap();
+      isSnappingSpec = false;
+      lastWheelDir = dy > 0 ? 1 : -1;
       if (Math.abs(window.scrollY - inertiaLastSetY) > 4 || !inertiaRaf) {
         inertiaCurY = window.scrollY;
         inertiaTargetY = window.scrollY;
@@ -453,18 +501,37 @@
       var max = Math.max(0, doc.scrollHeight - window.innerHeight);
       inertiaTargetY = clamp(inertiaTargetY + dy, 0, max);
       if (!inertiaRaf) inertiaRaf = window.requestAnimationFrame(runInertia);
+      scheduleSpecSnap(220);
     }, { passive: false });
 
     window.addEventListener('pointerdown', function () {
+      isPointerDown = true;
+      cancelSpecSnap();
+      isSnappingSpec = false;
       if (inertiaRaf) { inertiaLastTime = 0; syncInertia(window.scrollY); }
     }, { passive: true });
+    var onPointerRelease = function () {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      lastWheelDir = 0;
+      scheduleSpecSnap(120);
+    };
+    window.addEventListener('pointerup', onPointerRelease, { passive: true });
+    window.addEventListener('pointercancel', onPointerRelease, { passive: true });
     window.addEventListener('touchstart', function () {
+      cancelSpecSnap();
+      isSnappingSpec = false;
+      lastWheelDir = 0;
       if (inertiaRaf) { inertiaLastTime = 0; syncInertia(window.scrollY); }
     }, { passive: true });
     window.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'PageUp' ||
           e.key === 'PageDown' || e.key === 'Home' || e.key === 'End' || e.key === ' ') {
+        cancelSpecSnap();
+        isSnappingSpec = false;
+        lastWheelDir = 0;
         if (inertiaRaf) { inertiaLastTime = 0; syncInertia(window.scrollY); }
+        scheduleSpecSnap(240);
       }
     }, { passive: true });
   }
@@ -472,6 +539,9 @@
   specStops.forEach(function (btn) {
     btn.addEventListener('click', function () {
       if (!specStage || !hwDesktop.matches) return;
+      cancelSpecSnap();
+      lastWheelDir = 0;
+      isSnappingSpec = true;
       var idx = +btn.getAttribute('data-spec-jump');
       var vh = window.innerHeight || 900;
       var travel = Math.max(1, specStage.offsetHeight - vh);
@@ -482,6 +552,13 @@
   });
 
   var onScroll = function () {
+    if (!inertiaRaf && !isSnappingSpec && !isPointerDown && !reduce && hwDesktop.matches && specStage) {
+      var sr = specStage.getBoundingClientRect();
+      var st = Math.max(1, specStage.offsetHeight - (window.innerHeight || 900));
+      if (sr.top < -4 && sr.top > -(st - 4)) {
+        scheduleSpecSnap(180);
+      }
+    }
     if (scrollTicking) return;
     scrollTicking = true;
     window.requestAnimationFrame(updateOnScroll);
@@ -647,7 +724,7 @@
   moveTabBar();
   updateOnScroll();
 
-  /* ---------- Interactive Ruled Q&A Ledger ([01]-[05]) ---------- */
+  /* ---------- Interactive Ruled Q&A Ledger ---------- */
   var syncLedgerAllBtn = function (ledger) {
     var btn = $('[data-ledger-all]', ledger);
     if (!btn) return;
@@ -700,41 +777,22 @@
     syncLedgerAllBtn(ledger);
   });
 
-  /* ---------- Stylized Swiss Crosshair / Magnetic Cursor + Non-overlapping Floating Roster Preview ---------- */
+  /* ---------- Non-overlapping Floating Roster Preview + Subtle Magnetic Hover ---------- */
   if (!reduce) {
-    var cursorDot = null;
-    var cursorRing = null;
-    var cursorTag = null;
     var preview = null;
     var previewImgs = {};
-    var cursorInit = false;
+    var previewInit = false;
 
     var mx = -100, my = -100;
-    var rx = -100, ry = -100;
     var px = -100, py = -100, prevPy = -100;
-    var cursorActive = false;
-    var cursorHover = false;
-    var cursorVisible = false;
     var previewVisible = false;
-    var cursorLoop = 0;
+    var previewLoop = 0;
 
     var magneticEls = $$('.hero-tab, .header__index-btn, .signoff__link, .hero__next, .spec-ruler__stop');
 
-    var ensureCursorNodes = function () {
-      if (cursorInit) return;
-      cursorInit = true;
-
-      cursorDot = document.createElement('span');
-      cursorDot.className = 'cursor-dot';
-      cursorDot.setAttribute('aria-hidden', 'true');
-
-      cursorRing = document.createElement('span');
-      cursorRing.className = 'cursor-ring';
-      cursorRing.setAttribute('aria-hidden', 'true');
-
-      cursorTag = document.createElement('span');
-      cursorTag.className = 'cursor-tag';
-      cursorTag.setAttribute('aria-hidden', 'true');
+    var ensurePreviewNode = function () {
+      if (previewInit) return;
+      previewInit = true;
 
       preview = document.createElement('div');
       preview.className = 'roster-preview';
@@ -755,9 +813,6 @@
         previewImgs[key] = im;
       });
 
-      document.body.appendChild(cursorDot);
-      document.body.appendChild(cursorRing);
-      document.body.appendChild(cursorTag);
       document.body.appendChild(preview);
     };
 
@@ -772,51 +827,27 @@
       return clamp(mx + 44, 16, vw - previewW - 24);
     };
 
-    var deactivateCursor = function () {
-      cursorActive = false;
-      cursorVisible = false;
+    var hideRosterPreview = function () {
       previewVisible = false;
-      cursorHover = false;
-      doc.classList.remove('has-custom-cursor');
-      if (cursorDot) cursorDot.style.opacity = '0';
-      if (cursorRing) {
-        cursorRing.style.opacity = '0';
-        cursorRing.classList.remove('is-hover');
-      }
-      if (cursorTag) cursorTag.style.opacity = '0';
       if (preview) preview.classList.remove('is-visible');
-      if (cursorLoop) {
-        window.cancelAnimationFrame(cursorLoop);
-        cursorLoop = 0;
+      if (previewLoop) {
+        window.cancelAnimationFrame(previewLoop);
+        previewLoop = 0;
       }
       magneticEls.forEach(function (el) { el.style.transform = ''; });
     };
 
-    var setCursorTag = function (txt) {
-      if (!cursorTag) return;
-      if (txt) {
-        cursorTag.textContent = txt;
-        cursorTag.style.opacity = cursorVisible ? '1' : '0';
-      } else {
-        cursorTag.style.opacity = '0';
-      }
-    };
-
-    var cursorLastTime = 0;
-    var tickCursor = function (now) {
-      cursorLoop = 0;
-      if (!isDesktopFine() || !cursorInit) {
-        cursorLastTime = 0;
-        deactivateCursor();
+    var previewLastTime = 0;
+    var tickPreview = function (now) {
+      previewLoop = 0;
+      if (!isDesktopFine() || !previewInit || !previewVisible) {
+        previewLastTime = 0;
         return;
       }
-      var dt = cursorLastTime ? Math.min(0.05, Math.max(0.001, (now - cursorLastTime) / 1000)) : 1 / 60;
-      cursorLastTime = now;
-      var aR = 1 - Math.exp(-11.5 * dt);
+      var dt = previewLastTime ? Math.min(0.05, Math.max(0.001, (now - previewLastTime) / 1000)) : 1 / 60;
+      previewLastTime = now;
       var aPX = 1 - Math.exp(-16.0 * dt);
       var aPY = 1 - Math.exp(-10.5 * dt);
-      rx += (mx - rx) * aR;
-      ry += (my - ry) * aR;
 
       var targetPx = getRosterPreviewX();
       var targetPy = clamp(my - 83, 72, (window.innerHeight || 900) - 186);
@@ -825,33 +856,23 @@
       py += (targetPy - py) * aPY;
       var tilt = clamp((py - prevPy) * 0.45, -7, 7);
 
-      cursorDot.style.transform = 'translate3d(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px,0)';
-      cursorRing.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
-      cursorTag.style.transform = 'translate3d(' + (mx + 16).toFixed(1) + 'px,' + (my + 16).toFixed(1) + 'px,0)';
-      if (previewVisible) {
-        preview.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
-      }
+      preview.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
 
-      if (cursorVisible && (Math.abs(mx - rx) > 0.3 || Math.abs(my - ry) > 0.3 || (previewVisible && (Math.abs(targetPy - py) > 0.4 || Math.abs(targetPx - px) > 0.4 || Math.abs(tilt) > 0.1)))) {
-        cursorLoop = window.requestAnimationFrame(tickCursor);
+      if (Math.abs(targetPy - py) > 0.4 || Math.abs(targetPx - px) > 0.4 || Math.abs(tilt) > 0.1) {
+        previewLoop = window.requestAnimationFrame(tickPreview);
       }
     };
 
-    var ensureCursorTick = function () {
-      if (!cursorLoop && isDesktopFine()) cursorLoop = window.requestAnimationFrame(tickCursor);
+    var ensurePreviewTick = function () {
+      if (!previewLoop && previewVisible && isDesktopFine()) {
+        previewLoop = window.requestAnimationFrame(tickPreview);
+      }
     };
 
-    var updateCursorContext = function (tgt) {
-      if (!cursorInit || !isDesktopFine()) return;
+    var updatePreviewContext = function (tgt) {
+      if (!previewInit || !isDesktopFine()) return;
       var el = (tgt && tgt.closest) ? tgt : null;
       var rosterItem = el ? el.closest('.roster__item[data-hero-jump]') : null;
-      var ledgerTrig = el ? el.closest('.ledger__trigger') : null;
-      var ledgerAll = el ? el.closest('.ledger__all') : null;
-      var nextLink = el ? el.closest('.hero__next') : null;
-      var extLink = el ? el.closest('a[target="_blank"]') : null;
-      var rulerStop = el ? el.closest('.spec-ruler__stop') : null;
-      var specsZone = (!rulerStop && el) ? el.closest('#specs-band, .spec-stage') : null;
-      var interactive = el ? el.closest('a, button, [role="option"]') : null;
 
       if (rosterItem) {
         var hId = rosterItem.getAttribute('data-hero-jump');
@@ -865,93 +886,55 @@
           previewVisible = true;
           preview.classList.add('is-visible');
         }
-        setCursorTag('Читати');
-      } else {
-        if (previewVisible) {
-          previewVisible = false;
-          preview.classList.remove('is-visible');
-        }
-        if (extLink) setCursorTag('Відкрити ↗');
-        else if (nextLink) setCursorTag('Далі →');
-        else if (ledgerTrig) {
-          var item = ledgerTrig.closest('.ledger__item');
-          setCursorTag(item && item.classList.contains('is-open') ? 'Згорнути' : 'Розгорнути');
-        } else if (ledgerAll) {
-          setCursorTag(ledgerAll.getAttribute('aria-expanded') === 'true' ? 'Згорнути' : 'Розгорнути');
-        } else if (specsZone) {
-          setCursorTag('Гортай ↓');
-        } else {
-          setCursorTag('');
-        }
-      }
-
-      var hoverNow = !!interactive;
-      if (hoverNow !== cursorHover) {
-        cursorHover = hoverNow;
-        cursorRing.classList.toggle('is-hover', hoverNow);
+        ensurePreviewTick();
+      } else if (previewVisible) {
+        previewVisible = false;
+        preview.classList.remove('is-visible');
       }
     };
 
     syncCursorAtPoint = function () {
       if (!isDesktopFine()) {
-        deactivateCursor();
+        hideRosterPreview();
         return;
       }
-      if (!cursorVisible || !cursorInit) return;
-      if (mx < 0 || my < 0) return;
-      updateCursorContext(document.elementFromPoint(mx, my));
+      if (!previewInit || mx < 0 || my < 0) return;
+      updatePreviewContext(document.elementFromPoint(mx, my));
     };
 
     if (isDesktopFine()) {
-      ensureCursorNodes();
+      ensurePreviewNode();
     }
 
-    var onCursorMQChange = function () {
+    var onPreviewMQChange = function () {
       if (isDesktopFine()) {
-        ensureCursorNodes();
+        ensurePreviewNode();
       } else {
-        deactivateCursor();
+        hideRosterPreview();
         syncInertia(window.scrollY);
       }
     };
 
-    if (desktopFineMQ.addEventListener) desktopFineMQ.addEventListener('change', onCursorMQChange);
-    else if (desktopFineMQ.addListener) desktopFineMQ.addListener(onCursorMQChange);
+    if (desktopFineMQ.addEventListener) desktopFineMQ.addEventListener('change', onPreviewMQChange);
+    else if (desktopFineMQ.addListener) desktopFineMQ.addListener(onPreviewMQChange);
 
     document.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse' || !isDesktopFine()) {
-        if (!isDesktopFine() && cursorActive) deactivateCursor();
+        if (!isDesktopFine() && previewVisible) hideRosterPreview();
         return;
       }
-      ensureCursorNodes();
-      if (!cursorActive) {
-        cursorActive = true;
-        doc.classList.add('has-custom-cursor');
-        rx = e.clientX; ry = e.clientY;
-        px = getRosterPreviewX(); py = clamp(e.clientY - 83, 72, (window.innerHeight || 900) - 186); prevPy = py;
-      }
+      ensurePreviewNode();
       mx = e.clientX;
       my = e.clientY;
-      if (!cursorVisible) {
-        cursorVisible = true;
-        cursorDot.style.opacity = '1';
-        cursorRing.style.opacity = '1';
-      }
-
-      updateCursorContext(e.target);
-      ensureCursorTick();
+      updatePreviewContext(e.target);
     }, { passive: true });
 
     doc.addEventListener('mouseleave', function () {
-      cursorVisible = false;
       previewVisible = false;
-      if (cursorDot) cursorDot.style.opacity = '0';
-      if (cursorRing) cursorRing.style.opacity = '0';
-      if (cursorTag) cursorTag.style.opacity = '0';
       if (preview) preview.classList.remove('is-visible');
     });
 
-    window.addEventListener('touchstart', deactivateCursor, { passive: true });
+    window.addEventListener('touchstart', hideRosterPreview, { passive: true });
 
     /* Subtle magnetic pull (±5px) on tabs, index button, stops & partner links */
     magneticEls.forEach(function (el) {
@@ -969,14 +952,10 @@
     });
   }
 
-  /* ---------- ⌘K Index Palette Modal ---------- */
-  var bPlat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
-  if (!/Mac|iPhone|iPad|iPod/i.test(bPlat)) {
-    $$('.header__index-btn .kbd, .palette__foot span:last-child').forEach(function (k) { k.textContent = k.textContent.replace(/⌘K/g, 'Ctrl K'); });
-  }
-
+  /* ---------- Editorial Index Sheet Modal ---------- */
   var pal = $('#palette');
   var palInput = $('.palette__input', pal);
+  var palCloseBtn = $('[data-palette-close]', pal);
   var palOpts = $$('[role="option"]', pal);
   var palSections = $$('.palette__section', pal);
   var palActive = -1;
@@ -1024,9 +1003,13 @@
     lastFocused = document.activeElement;
     if (typeof pal.showModal === 'function') pal.showModal();
     else pal.setAttribute('open', '');
-    palInput.value = '';
-    filterPal('');
-    palInput.focus();
+    if (palInput) {
+      palInput.value = '';
+      filterPal('');
+      palInput.focus();
+    } else if (palCloseBtn) {
+      palCloseBtn.focus({ preventScroll: true });
+    }
     sendEvent('palette_open');
   };
 
@@ -1082,19 +1065,14 @@
     btn.addEventListener('click', openPal);
   });
 
-  document.addEventListener('keydown', function (e) {
-    if ((e.metaKey || e.ctrlKey) && (e.code === 'KeyK' || e.key === 'k' || e.key === 'K' || e.key === 'л' || e.key === 'Л')) {
-      e.preventDefault();
-      if (pal && pal.open) closePal({ restoreFocus: true });
-      else openPal();
-    }
-  });
+  if (palCloseBtn) {
+    palCloseBtn.addEventListener('click', function () { closePal({ restoreFocus: true }); });
+  }
 
   if (typeof reduceMQ.addEventListener === 'function') {
     reduceMQ.addEventListener('change', function (e) {
       reduce = !forceMotion && e.matches;
       if (reduce) {
-        doc.classList.remove('has-custom-cursor');
         inertiaLastTime = 0;
         syncInertia(window.scrollY);
       }
@@ -1107,16 +1085,22 @@
       closePal({ restoreFocus: true });
     });
 
-    palInput.addEventListener('input', function () {
-      filterPal(palInput.value);
-    });
+    if (palInput) {
+      palInput.addEventListener('input', function () {
+        filterPal(palInput.value);
+      });
 
-    palInput.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowDown') { e.preventDefault(); setPalActive(palActive + 1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); setPalActive(palActive - 1); }
-      else if (e.key === 'Enter') { e.preventDefault(); choosePal(visibleOpts()[palActive]); }
-      else if (e.key === 'Escape') { e.preventDefault(); closePal({ restoreFocus: true }); }
-    });
+      palInput.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); setPalActive(palActive + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); setPalActive(palActive - 1); }
+        else if (e.key === 'Enter') { e.preventDefault(); choosePal(visibleOpts()[palActive]); }
+        else if (e.key === 'Escape') { e.preventDefault(); closePal({ restoreFocus: true }); }
+      });
+    } else {
+      pal.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); closePal({ restoreFocus: true }); }
+      });
+    }
 
     palOpts.forEach(function (opt) {
       opt.addEventListener('click', function () { choosePal(opt); });

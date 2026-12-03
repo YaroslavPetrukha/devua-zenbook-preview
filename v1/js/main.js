@@ -17,14 +17,6 @@
   var hideCursor = function () {};
   var hasIO = 'IntersectionObserver' in window;
 
-  var platStr = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
-  var isAppleOS = /mac|iphone|ipad|ipod/i.test(platStr);
-  if (!isAppleOS) {
-    document.querySelectorAll('.bar__kbd, .palette__foot span:last-child').forEach(function (el) {
-      if (el.textContent.indexOf('⌘K') !== -1) el.textContent = el.textContent.replace(/⌘K/g, 'Ctrl K');
-    });
-  }
-
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var clamp = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
@@ -259,7 +251,7 @@
   /* ---------- Kinetic Buoyant Word-Wave Reading (IO-gated Set, read-then-write + cached _lastLit) */
   var readEls = $$('[data-scroll-read]');
   var activeReads = typeof Set === 'function' ? new Set() : null;
-  var keyWordsRe = /^(втрачає|звичні|робочі|інструменти|цифрової|інфраструктури)/i;
+  var keyWordsRe = /^(втрачає|звичні|робочі|інструменти|цифрової|інфраструктури|кольори|розетки|вкладки|відеозустрічі|швидкість|платформа)|ASUS/i;
 
   readEls.forEach(function (p) {
     var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
@@ -1055,82 +1047,7 @@
     });
   }
 
-  /* ---------- Interactive 3D Studio Tilt + Moving Copper Sheen (specs-1600.jpg) */
   var inspectWrap = $('.stage-inspect');
-  var inspectFrame = $('.stage-inspect__frame');
-  if (inspectFrame && !reduce && fineMQ.matches) {
-    var tiltRect = null;
-    var tiltTX = 0;
-    var tiltTY = 0;
-    var tiltCX = 0;
-    var tiltCY = 0;
-    var tiltSX = 0;
-    var tiltSY = 0;
-    var tiltCSX = 0;
-    var tiltCSY = 0;
-    var tiltRaf = null;
-    var tiltActive = false;
-
-    var renderTilt = function () {
-      tiltRaf = null;
-      tiltCX += (tiltTX - tiltCX) * 0.14;
-      tiltCY += (tiltTY - tiltCY) * 0.14;
-      tiltCSX += (tiltSX - tiltCSX) * 0.14;
-      tiltCSY += (tiltSY - tiltCSY) * 0.14;
-
-      var settled = !tiltActive && Math.abs(tiltCX) < 0.02 && Math.abs(tiltCY) < 0.02;
-      if (settled) {
-        inspectFrame.style.transform = '';
-        return;
-      }
-
-      inspectFrame.style.transform =
-        'perspective(1400px) rotateX(' + tiltCX.toFixed(3) + 'deg) rotateY(' + tiltCY.toFixed(3) + 'deg)';
-      inspectFrame.style.setProperty('--sheen-x', tiltCSX.toFixed(2) + '%');
-      inspectFrame.style.setProperty('--sheen-y', tiltCSY.toFixed(2) + '%');
-
-      if (tiltActive || Math.abs(tiltTX - tiltCX) >= 0.02 || Math.abs(tiltTY - tiltCY) >= 0.02) {
-        tiltRaf = window.requestAnimationFrame(renderTilt);
-      }
-    };
-
-    var kickTilt = function () {
-      if (!tiltRaf) tiltRaf = window.requestAnimationFrame(renderTilt);
-    };
-
-    var invalidateTiltRect = function () { tiltRect = null; };
-    window.addEventListener('scroll', invalidateTiltRect, { passive: true });
-    window.addEventListener('resize', invalidateTiltRect, { passive: true });
-
-    inspectFrame.addEventListener('pointerenter', function (e) {
-      if (e.pointerType !== 'mouse' || phoneMQ.matches) return;
-      tiltRect = inspectFrame.getBoundingClientRect();
-      tiltActive = true;
-      inspectFrame.classList.add('is-tilting');
-      kickTilt();
-    });
-
-    inspectFrame.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse' || phoneMQ.matches) return;
-      if (!tiltRect) tiltRect = inspectFrame.getBoundingClientRect();
-      var nx = clamp(((e.clientX - tiltRect.left) / Math.max(1, tiltRect.width)) * 2 - 1, -1, 1);
-      var ny = clamp(((e.clientY - tiltRect.top) / Math.max(1, tiltRect.height)) * 2 - 1, -1, 1);
-      tiltTX = -ny * 3.5;
-      tiltTY = nx * 3.5;
-      tiltSX = nx * 38;
-      tiltSY = ny * 38;
-      tiltActive = true;
-      kickTilt();
-    }, { passive: true });
-
-    inspectFrame.addEventListener('pointerleave', function () {
-      tiltActive = false;
-      tiltTX = 0;
-      tiltTY = 0;
-      inspectFrame.classList.remove('is-tilting');
-      kickTilt();
-    });
-  }
 
   /* ---------- Interactive Hardware Hotspots (specs-1600.jpg) */
   var hotspotBtns = $$('.hotspot');
@@ -1353,44 +1270,11 @@
     });
   }, { passive: true });
 
-  /* ---------- Stylized Magnetic Custom Cursor & Pull Physics (fine-pointer desktop >=960px only) */
+  /* ---------- Magnetic Pull Physics (±6px damped translate3d, fine-pointer desktop >=960px only) */
   if (!reduce && fineMQ.matches) {
-    var cursorEl = null;
-    var cDot = null;
-    var cRing = null;
-    var cLabel = null;
-
-    var curTX = -100;
-    var curTY = -100;
-    var curRX = -100;
-    var curRY = -100;
-    var curVisible = false;
-    var curRaf = null;
-    var lastCursorLabel = '';
-    var lastCursorMedia = false;
-    var lastPointerTarget = null;
     var magEls = $$('.hero-tab, .bar__toc, .partner-link');
 
-    var ensureCursorEl = function () {
-      if (cursorEl) return;
-      cursorEl = document.createElement('div');
-      cursorEl.className = 'cursor';
-      cursorEl.setAttribute('aria-hidden', 'true');
-      cursorEl.innerHTML =
-        '<span class="cursor__dot"></span>' +
-        '<span class="cursor__ring"><span class="cursor__label mono"></span></span>';
-      document.body.appendChild(cursorEl);
-      cDot = $('.cursor__dot', cursorEl);
-      cRing = $('.cursor__ring', cursorEl);
-      cLabel = $('.cursor__label', cursorEl);
-    };
-
     var hideCursorImpl = function () {
-      curVisible = false;
-      doc.classList.remove('has-cursor');
-      if (cursorEl) cursorEl.classList.remove('is-visible', 'is-pill', 'is-media');
-      lastCursorLabel = '';
-      lastCursorMedia = false;
       for (var i = 0; i < magEls.length; i++) {
         if (magEls[i]._magRaf) {
           window.cancelAnimationFrame(magEls[i]._magRaf);
@@ -1404,67 +1288,6 @@
     };
     hideCursor = hideCursorImpl;
 
-    var curLastTime = 0;
-    var renderCursor = function (now) {
-      curRaf = null;
-      if (!cursorEl || !curVisible) { curLastTime = 0; return; }
-      var dt = curLastTime ? Math.min(0.05, Math.max(0.001, (now - curLastTime) / 1000)) : 1 / 60;
-      curLastTime = now;
-      var alpha = 1 - Math.exp(-10.5 * dt);
-      curRX += (curTX - curRX) * alpha;
-      curRY += (curTY - curRY) * alpha;
-
-      cDot.style.transform =
-        'translate3d(' + curTX.toFixed(1) + 'px,' + curTY.toFixed(1) + 'px,0) translate(-50%,-50%)';
-      cRing.style.transform =
-        'translate3d(' + curRX.toFixed(1) + 'px,' + curRY.toFixed(1) + 'px,0) translate(-50%,-50%)';
-
-      if (curVisible && (Math.abs(curTX - curRX) >= 0.15 || Math.abs(curTY - curRY) >= 0.15)) {
-        curRaf = window.requestAnimationFrame(renderCursor);
-      }
-    };
-
-    var kickCursor = function () {
-      if (!curRaf) curRaf = window.requestAnimationFrame(renderCursor);
-    };
-
-    var updateCursorLabel = function (target) {
-      if (!cursorEl) return;
-      if (pal && pal.open) {
-        cursorEl.classList.remove('is-pill', 'is-media', 'is-visible');
-        doc.classList.remove('has-cursor');
-        return;
-      }
-      var hit = target && target.closest ? target.closest('[data-cursor]') : null;
-      var mediaHit = !hit && target && target.closest ? target.closest('[data-cursor-mode="media"]') : null;
-      var label = '';
-      if (hit) {
-        if (hit.classList.contains('expand-btn') && hit.getAttribute('aria-expanded') === 'true') {
-          label = 'Згорнути';
-        } else {
-          label = hit.getAttribute('data-cursor') || '';
-        }
-      }
-      if (label !== lastCursorLabel) {
-        lastCursorLabel = label;
-        cLabel.textContent = label;
-        cursorEl.classList.toggle('is-pill', !!label);
-      }
-      var isMedia = !!mediaHit;
-      if (isMedia !== lastCursorMedia) {
-        lastCursorMedia = isMedia;
-        cursorEl.classList.toggle('is-media', isMedia);
-      }
-    };
-
-    refreshCursor = function () {
-      if (!curVisible || !canUseCursor()) return;
-      var hitEl = (curTX >= 0 && curTY >= 0 && document.elementFromPoint)
-        ? document.elementFromPoint(curTX, curTY)
-        : lastPointerTarget;
-      updateCursorLabel(hitEl || lastPointerTarget);
-    };
-
     var onCursorEnvChange = function () {
       if (!canUseCursor()) hideCursor();
     };
@@ -1473,38 +1296,8 @@
     if (fineMQ.addEventListener) fineMQ.addEventListener('change', onCursorEnvChange);
     else if (fineMQ.addListener) fineMQ.addListener(onCursorEnvChange);
 
-    document.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse' || !canUseCursor()) {
-        if (curVisible) hideCursor();
-        return;
-      }
-      ensureCursorEl();
-      curTX = e.clientX;
-      curTY = e.clientY;
-      lastPointerTarget = e.target;
-      if (!curVisible) {
-        curRX = curTX;
-        curRY = curTY;
-        curVisible = true;
-        cursorEl.classList.add('is-visible');
-        doc.classList.add('has-cursor');
-      }
-      updateCursorLabel(e.target);
-      kickCursor();
-    }, { passive: true });
-
-    doc.addEventListener('pointerleave', hideCursor);
-
-    /* Magnetic pull physics (±6px damped translate3d) */
-    var cursorScrollRaf = null;
     var invalidateMagRects = function () {
       for (var i = 0; i < magEls.length; i++) magEls[i]._magRect = null;
-      if (curVisible && !cursorScrollRaf) {
-        cursorScrollRaf = window.requestAnimationFrame(function () {
-          cursorScrollRaf = null;
-          refreshCursor();
-        });
-      }
     };
     window.addEventListener('scroll', invalidateMagRects, { passive: true });
     window.addEventListener('resize', invalidateMagRects, { passive: true });
@@ -1566,7 +1359,7 @@
     });
   }
 
-  /* ---------- ⌘K Obsidian-Glass Command Palette */
+  /* ---------- Editorial Slide-Over Drawer ---------- */
   var palInput = $('.palette__input', pal);
   var palOpts = $$('[role="option"]', pal);
   var palGroups = $$('.palette__grp', pal);
@@ -1621,6 +1414,8 @@
       palInput.value = '';
       filterPal('');
       palInput.focus();
+    } else if (palCloseBtn) {
+      palCloseBtn.focus({ preventScroll: true });
     }
     if (typeof window.gtag === 'function') window.gtag('event', 'palette_open');
   };
@@ -1690,13 +1485,10 @@
     b.addEventListener('click', openPal);
   });
 
-  document.addEventListener('keydown', function (e) {
-    if ((e.metaKey || e.ctrlKey) && (e.code === 'KeyK' || e.key === 'k' || e.key === 'K' || e.key === 'л' || e.key === 'Л')) {
-      e.preventDefault();
-      if (pal && pal.open) closePal(true);
-      else openPal();
-    }
-  });
+  var palCloseBtn = $('[data-palette-close]', pal);
+  if (palCloseBtn) {
+    palCloseBtn.addEventListener('click', function () { closePal(true); });
+  }
 
   if (typeof reduceMQ.addEventListener === 'function') {
     reduceMQ.addEventListener('change', function (e) {
@@ -1715,20 +1507,26 @@
     });
   }
 
-  if (pal && palInput) {
-    palInput.addEventListener('input', function () { filterPal(palInput.value); });
-    palInput.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowDown') { e.preventDefault(); setPalActive(palActive + 1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); setPalActive(palActive - 1); }
-      else if (e.key === 'Enter') {
-        e.preventDefault();
-        var list = visibleOpts();
-        if (list[palActive]) choosePal(list[palActive]);
-      } else if (e.key === 'Escape') {
-        e.preventDefault();
-        closePal(true);
-      }
-    });
+  if (pal) {
+    if (palInput) {
+      palInput.addEventListener('input', function () { filterPal(palInput.value); });
+      palInput.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); setPalActive(palActive + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); setPalActive(palActive - 1); }
+        else if (e.key === 'Enter') {
+          e.preventDefault();
+          var list = visibleOpts();
+          if (list[palActive]) choosePal(list[palActive]);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          closePal(true);
+        }
+      });
+    } else {
+      pal.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); closePal(true); }
+      });
+    }
 
     palOpts.forEach(function (o) {
       o.addEventListener('click', function () { choosePal(o); });

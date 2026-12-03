@@ -9,16 +9,18 @@
   <title>dev.ua × ASUS Zenbook S 16 × AMD Ryzen AI — 3 концепції на погодження</title>
   <style>
     @font-face {
-      font-family: 'Geist';
-      src: url('./v1/fonts/Geist-Variable.woff2') format('woff2');
-      font-weight: 100 900;
+      font-family: 'Manrope';
+      src: url('./v3/fonts/manrope-cyr.woff2') format('woff2');
+      font-weight: 300 600;
       font-display: swap;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
     @font-face {
-      font-family: 'Geist Mono';
-      src: url('./v1/fonts/GeistMono-Variable.woff2') format('woff2');
-      font-weight: 100 900;
+      font-family: 'Manrope';
+      src: url('./v3/fonts/manrope-lat.woff2') format('woff2');
+      font-weight: 300 600;
       font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
     :root {
       color-scheme: dark;
@@ -37,8 +39,9 @@
       height: 100%;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
       font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1, "zero" 0;
       overflow: hidden;
     }
     .shell {
@@ -97,8 +100,8 @@
       border-color: rgba(224, 104, 36, 0.55);
     }
     .tab .num {
-      font-family: 'Geist Mono', monospace;
       font-size: 11px;
+      font-weight: 600;
       color: var(--accent);
     }
     .controls {
@@ -106,20 +109,27 @@
       align-items: center;
       gap: 8px;
     }
-    .vp-btn, .open-link {
+    .vp-btn, .open-link, .photos-link {
       appearance: none;
       background: transparent;
       border: 1px solid var(--line);
       color: var(--muted);
-      font-family: 'Geist Mono', monospace;
+      font-family: inherit;
       font-size: 11px;
+      font-weight: 500;
       padding: 7px 11px;
       text-decoration: none;
       cursor: pointer;
       white-space: nowrap;
       transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .vp-btn:hover, .open-link:hover { color: var(--text); border-color: rgba(242, 238, 231, 0.35); }
+    .photos-link {
+      color: var(--text);
+      border-color: rgba(224, 104, 36, 0.45);
+      background: rgba(224, 104, 36, 0.08);
+    }
+    .vp-btn:hover, .open-link:hover, .photos-link:hover { color: var(--text); border-color: rgba(242, 238, 231, 0.35); }
+    .photos-link__short { display: none; }
     .vp-btn[aria-pressed="true"] {
       color: var(--text);
       border-color: var(--accent);
@@ -218,8 +228,9 @@
       .tab .label-short { display: inline; }
     }
     @media (max-width: 520px) {
-      .open-link__txt { display: none; }
-      .open-link { padding: 8px 9px; flex-shrink: 0; }
+      .open-link__txt, .photos-link__long { display: none; }
+      .photos-link__short { display: inline; }
+      .open-link, .photos-link { padding: 8px 9px; flex-shrink: 0; }
     }
   </style>
 </head>
@@ -228,51 +239,51 @@
     <header class="topbar">
       <div class="brand">
         <strong>Спецпроєкт</strong>
-        <span>3&nbsp;варіанти на погодження</span>
+        <span>3&nbsp;концепції на погодження</span>
       </div>
-      <nav class="tabs" role="tablist" aria-label="Варіанти дизайну">
+      <nav class="tabs" role="tablist" aria-label="Концепції дизайну">
         <button class="tab" type="button" role="tab" aria-selected="true" data-v="a">
-          <span class="num">A</span><span class="label-long">Тиха сцена</span><span class="label-short">Сцена</span>
+          <span class="label-long">Концепція</span><span class="label-short">Конц.</span><span class="num">1</span>
         </button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-v="b">
-          <span class="num">B</span><span class="label-long">Швейцарська сітка</span><span class="label-short">Сітка</span>
+          <span class="label-long">Концепція</span><span class="label-short">Конц.</span><span class="num">2</span>
         </button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-v="c">
-          <span class="num">C</span><span class="label-long">Кіногалерея</span><span class="label-short">Галерея</span>
+          <span class="label-long">Концепція</span><span class="label-short">Конц.</span><span class="num">3</span>
         </button>
       </nav>
       <div class="controls">
         <button class="vp-btn" type="button" data-vp="desktop" aria-pressed="true">Desktop</button>
         <button class="vp-btn" type="button" data-vp="mobile" aria-pressed="false">390 px</button>
-        <a class="open-link" id="open-direct" href="./v1/?v=win3" target="_blank" rel="noopener noreferrer" aria-label="Відкрити окремо"><span class="open-link__txt">Відкрити окремо </span>↗</a>
+        <a class="open-link" id="open-direct" href="./v1/?v=final6" target="_blank" rel="noopener noreferrer" aria-label="Відкрити окремо"><span class="open-link__txt">Відкрити окремо </span>↗</a>
       </div>
     </header>
     <div class="meta-strip">
-      <span id="variant-desc"><strong>Варіант A · Тиха сцена:</strong> гумовий широкоекранний холст (94vw), інерційний скрол, магнітний курсор, 3D-розгортання обкладинки, стек-картки інтерв’ю, одометри й 3D-нахил ноутбука.</span>
-      <span>Усі 3&nbsp;герої активні · <span id="hub-kbd">⌘K</span> навігація · чиста статика до 2,8&nbsp;МБ</span>
+      <span id="variant-desc"><strong>Концепція 1:</strong> Wix Madefor, іменні вкладки, бокова шторка «Зміст», скляні картки інтерв’ю без нумерації.</span>
+      <span>Усі 3 герої активні · чиста статика до 2,9&nbsp;МБ</span>
     </div>
     <div class="motion-banner" id="motion-banner" hidden role="status">
-      <span class="motion-banner__text" id="motion-banner-text">У системі вимкнено «Ефекти анімації» — браузер приховав анімації (prefers-reduced-motion).</span>
+      <span class="motion-banner__text" id="motion-banner-text">У системі вимкнено «Ефекти анімації» — браузер приглушив рух на сторінці.</span>
       <button class="motion-banner__btn" type="button" data-motion-toggle>Увімкнути анімації в прев’ю</button>
     </div>
     <main class="stage" id="stage">
-      <iframe id="frame" src="./v1/?v=win3" title="Прев’ю варіанта спецпроєкту"></iframe>
+      <iframe id="frame" src="./v1/?v=final6" aria-label="Прев’ю варіанта спецпроєкту"></iframe>
     </main>
   </div>
   <script>
     (function () {
       var variants = {
         a: {
-          url: './v1/?v=win3',
-          desc: '<strong>Варіант A · Тиха сцена:</strong> гумовий широкоекранний холст (94vw), інерційний скрол, магнітний курсор, 3D-розгортання обкладинки, стек-картки інтерв’ю, одометри й 3D-нахил ноутбука.'
+          url: './v1/?v=final6',
+          desc: '<strong>Концепція 1:</strong> Wix Madefor, іменні вкладки, бокова шторка «Зміст», скляні картки інтерв’ю без нумерації.'
         },
         b: {
-          url: './v3/?v=win3',
-          desc: '<strong>Варіант B · Швейцарська сітка:</strong> гумова архітектурна сітка (94vw), 0px-курсор, живий scroll-морф теми (темний ↔ теплий беж), запінений горизонтальний скрол «Заліза», плаваючі прев’ю героїв.'
+          url: './v3/?v=final4',
+          desc: '<strong>Концепція 2:</strong> Manrope, верхня навігаційна шторка «Зміст», живий scroll-морф теми, плаваючі прев’ю героїв.'
         },
         c: {
-          url: './v4/?v=win3',
-          desc: '<strong>Варіант C · Кіногалерея:</strong> широкоформатна кіносцена (94vw), фізика нахилу від швидкості скролу (velocity skew), оптичний курсор, рідка wipe-маска портретів, двонаправлений кінетичний рядок.'
+          url: './v4/?v=final4',
+          desc: '<strong>Концепція 3:</strong> Unbounded + Onest, прямі розділи в шапці, живий портретний перемикач героїв і фото-лайтбокс.'
         }
       };
       var frame = document.getElementById('frame');
@@ -303,7 +314,7 @@
           motionText.textContent = 'Анімації увімкнено в прев’ю · У Windows: Параметри → Спеціальні можливості → Візуальні ефекти → Ефекти анімації';
           motionBtn.textContent = 'Як у системі';
         } else {
-          motionText.textContent = 'У системі вимкнено «Ефекти анімації» — браузер приховав анімації (prefers-reduced-motion).';
+          motionText.textContent = 'У системі вимкнено «Ефекти анімації» — браузер приглушив рух на сторінці.';
           motionBtn.textContent = 'Увімкнути анімації в прев’ю';
         }
       }
@@ -346,24 +357,6 @@
             x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
           });
         });
-      });
-
-      var hPlat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
-      var hubKbd = document.getElementById('hub-kbd');
-      if (hubKbd && !/Mac|iPhone|iPad|iPod/i.test(hPlat)) {
-        hubKbd.textContent = 'Ctrl K';
-      }
-
-      document.addEventListener('keydown', function (e) {
-        if ((e.metaKey || e.ctrlKey) && (e.code === 'KeyK' || e.key === 'k' || e.key === 'K' || e.key === 'л' || e.key === 'Л')) {
-          e.preventDefault();
-          try {
-            var docIn = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-            var btn = docIn && docIn.querySelector('[data-palette-open]');
-            if (btn) btn.click();
-            else if (frame.contentWindow) frame.contentWindow.focus();
-          } catch (err) {}
-        }
       });
 
       var hash = (location.hash || '').replace('#', '').toLowerCase();
